@@ -1,0 +1,3510 @@
+{
+    "name": "finishedby-modal-test-abstract",
+    "description": "This task is to evaluate LLM capabilities on reasoning with time.",
+    "keywords": [
+        "time",
+        "reasoning"
+    ],
+    "examples": [
+        {
+            "input": "The event 'B' ended before the event 'A' began. The event 'B' ended before the event 'C' began. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began at the same time that the event 'B' ended. The event 'B' started at the same time as the event 'C' and finished before it ended. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'B' started at the same time as the event 'C' and finished before it ended. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began at the same time that the event 'A' ended. The event 'B' and the event 'C' have identical beginning and ending times. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' began at the same time that the event 'B' ended. The event 'C' began after the event 'B' started, and both events ended at the same time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' began at the same time that the event 'B' ended. The event 'B' started at the same time as the event 'C' and finished before it ended. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'B' and the event 'C' started at the same time and finished at the same time. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began at the same time that the event 'A' ended. The event 'B' began at the same time that the event 'C' ended. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' ended before the event 'A' began. The event 'B''s ending time is identical to the event 'C''s starting time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began at the same time that the event 'A' ended. The event 'B' and the event 'C' have identical beginning and ending times. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'C' started at the same time as the event 'B' and finished before it ended. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'B' ended before the event 'C' began. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began and ended during the event 'A'. The event 'B' and the event 'C' started at the same time and finished at the same time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' began before the event 'B' had finished and ended after its conclusion. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' began at the same time that the event 'B' ended. The event 'B' and the event 'C' have identical beginning and ending times. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' started at the same time as the event 'B' and ended after its conclusion. The event 'B' and the event 'C' have identical beginning and ending times. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began at the same time that the event 'A' ended. The event 'C''s ending time is identical to the event 'B''s starting time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began and ended during the event 'A'. The event 'C' took place entirely during the event 'B'. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' began at the same time that the event 'B' ended. The event 'B' and the event 'C' have identical beginning and ending times. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began and ended during the event 'A'. The event 'B' took place entirely during the event 'C'. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began and ended during the event 'A'. The event 'C' took place entirely during the event 'B'. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began at the same time that the event 'A' ended. The event 'B' started at the same time as the event 'C' and finished before it ended. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' started, and both events ended at the same time. The event 'B' and the event 'C' have identical beginning and ending times. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' took place entirely during the event 'A'. The event 'C' began and ended during the event 'B'. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'B' started at the same time as the event 'C' and finished before it ended. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' started before the event 'A' began, and both events concluded at the same time. The event 'B' and the event 'C' have identical beginning and ending times. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'B' started at the same time as the event 'C' and finished before it ended. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' ended before the event 'A' began. The event 'C' began after the event 'B' ended. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'C''s ending time is identical to the event 'B''s starting time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' started at the same time as the event 'A' and ended after its conclusion. The event 'B' and the event 'C' started at the same time and finished at the same time. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'C' started before the event 'B' began, and both events concluded at the same time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' started before the event 'A' began, and both events concluded at the same time. The event 'B' began after the event 'C' started, and both events ended at the same time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' began during the event 'B' and ended after it had finished. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'C' started at the same time as the event 'B' and finished before it ended. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' started at the same time as the event 'B' and ended after its conclusion. The event 'B' and the event 'C' have identical beginning and ending times. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'B' and the event 'C' started at the same time and finished at the same time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began and ended during the event 'A'. The event 'B' and the event 'C' started at the same time and finished at the same time. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began during the event 'A' and ended after it had finished. The event 'B' and the event 'C' have identical beginning and ending times. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' ended before the event 'A' began. The event 'B' took place entirely during the event 'C'. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' ended before the event 'B' began. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'B' took place entirely during the event 'C'. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' started, and both events ended at the same time. The event 'B''s ending time is identical to the event 'C''s starting time. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began and ended during the event 'A'. The event 'C' took place entirely during the event 'B'. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' began before the event 'B' had finished and ended after its conclusion. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' ended before the event 'A' began. The event 'B' ended before the event 'C' began. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'B' started before the event 'C' began, and both events concluded at the same time. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' started, and both events ended at the same time. The event 'C' began at the same time that the event 'B' ended. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'C' began at the same time that the event 'B' ended. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' ended before the event 'A' began. The event 'B' took place entirely during the event 'C'. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' started before the event 'A' began, and both events concluded at the same time. The event 'C' started at the same time as the event 'B' and ended after its conclusion. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B''s ending time is identical to the event 'A''s starting time. The event 'B' and the event 'C' have identical beginning and ending times. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B''s ending time is identical to the event 'A''s starting time. The event 'C' started before the event 'B' began, and both events concluded at the same time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'B' began and ended during the event 'C'. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B''s ending time is identical to the event 'A''s starting time. The event 'B' and the event 'C' started at the same time and finished at the same time. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'B' ended before the event 'C' began. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' started before the event 'B' began, and both events concluded at the same time. The event 'C' began at the same time that the event 'B' ended. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began at the same time that the event 'A' ended. The event 'C''s ending time is identical to the event 'B''s starting time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began at the same time that the event 'B' ended. The event 'C' began during the event 'B' and ended after it had finished. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' started before the event 'A' began, and both events concluded at the same time. The event 'B' began after the event 'C' started, and both events ended at the same time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'B' began and ended during the event 'C'. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' started before the event 'B' began, and both events concluded at the same time. The event 'B' started before the event 'C' began, and both events concluded at the same time. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began at the same time that the event 'A' ended. The event 'C''s ending time is identical to the event 'B''s starting time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' started, and both events ended at the same time. The event 'B' and the event 'C' have identical beginning and ending times. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' started at the same time as the event 'B' and ended after its conclusion. The event 'B' began before the event 'C' had finished and ended after its conclusion. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'B' started at the same time as the event 'C' and finished before it ended. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'B' began at the same time that the event 'C' ended. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'B' started at the same time as the event 'C' and finished before it ended. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' began at the same time that the event 'B' ended. The event 'B' started before the event 'C' began, and both events concluded at the same time. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' started at the same time as the event 'B' and ended after its conclusion. The event 'B' began during the event 'C' and ended after it had finished. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began before the event 'A' had finished and ended after its conclusion. The event 'B' and the event 'C' have identical beginning and ending times. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' started, and both events ended at the same time. The event 'B' started before the event 'C' began, and both events concluded at the same time. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' started before the event 'B' began, and both events concluded at the same time. The event 'B' and the event 'C' have identical beginning and ending times. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B''s ending time is identical to the event 'A''s starting time. The event 'C' started before the event 'B' began, and both events concluded at the same time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'C' began before the event 'B' had finished and ended after its conclusion. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' began during the event 'B' and ended after it had finished. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' began after the event 'C' ended. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began at the same time that the event 'B' ended. The event 'B' and the event 'C' have identical beginning and ending times. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'C' started at the same time as the event 'B' and ended after its conclusion. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B''s ending time is identical to the event 'A''s starting time. The event 'C' began after the event 'B' started, and both events ended at the same time. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' started before the event 'A' began, and both events concluded at the same time. The event 'B' and the event 'C' have identical beginning and ending times. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' started at the same time as the event 'A' and ended after its conclusion. The event 'B' and the event 'C' have identical beginning and ending times. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B''s ending time is identical to the event 'A''s starting time. The event 'B' started at the same time as the event 'C' and finished before it ended. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began at the same time that the event 'A' ended. The event 'B' and the event 'C' have identical beginning and ending times. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' started before the event 'A' began, and both events concluded at the same time. The event 'B' and the event 'C' have identical beginning and ending times. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' started before the event 'A' began, and both events concluded at the same time. The event 'B' and the event 'C' started at the same time and finished at the same time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' started at the same time as the event 'A' and finished before it ended. The event 'B' took place entirely during the event 'C'. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' started at the same time as the event 'B' and ended after its conclusion. The event 'B' and the event 'C' started at the same time and finished at the same time. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' began at the same time that the event 'B' ended. The event 'C' began before the event 'B' had finished and ended after its conclusion. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' ended before the event 'B' began. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began at the same time that the event 'A' ended. The event 'B' and the event 'C' started at the same time and finished at the same time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began at the same time that the event 'A' ended. The event 'C''s ending time is identical to the event 'B''s starting time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' began before the event 'B' had finished and ended after its conclusion. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' began after the event 'C' ended. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' started before the event 'B' began, and both events concluded at the same time. The event 'C' began at the same time that the event 'B' ended. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' began at the same time that the event 'B' ended. The event 'B' and the event 'C' have identical beginning and ending times. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' began after the event 'B' ended. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began and ended during the event 'A'. The event 'C' took place entirely during the event 'B'. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'B' started before the event 'C' began, and both events concluded at the same time. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' started before the event 'A' began, and both events concluded at the same time. The event 'B' and the event 'C' have identical beginning and ending times. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'B' ended before the event 'C' began. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' ended before the event 'A' began. The event 'B' took place entirely during the event 'C'. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began at the same time that the event 'B' ended. The event 'B' began after the event 'C' started, and both events ended at the same time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began before the event 'A' had finished and ended after its conclusion. The event 'B' and the event 'C' have identical beginning and ending times. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' started, and both events ended at the same time. The event 'B' and the event 'C' started at the same time and finished at the same time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' started at the same time as the event 'A' and finished before it ended. The event 'B' began and ended during the event 'C'. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' ended before the event 'A' began. The event 'C' began after the event 'B' ended. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' started at the same time as the event 'B' and finished before it ended. The event 'B' and the event 'C' started at the same time and finished at the same time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'B' began after the event 'C' started, and both events ended at the same time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B''s ending time is identical to the event 'A''s starting time. The event 'C' began during the event 'B' and ended after it had finished. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' began before the event 'B' had finished and ended after its conclusion. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' took place entirely during the event 'A'. The event 'C' took place entirely during the event 'B'. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'B''s ending time is identical to the event 'C''s starting time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'B' started at the same time as the event 'C' and ended after its conclusion. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'B' started at the same time as the event 'C' and finished before it ended. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' started before the event 'B' began, and both events concluded at the same time. The event 'C' began after the event 'B' ended. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' started, and both events ended at the same time. The event 'B' and the event 'C' have identical beginning and ending times. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began and ended during the event 'B'. The event 'B' began and ended during the event 'C'. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' ended before the event 'A' began. The event 'B' ended before the event 'C' began. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'C' began after the event 'B' ended. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' ended before the event 'B' began. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began and ended during the event 'B'. The event 'B' began and ended during the event 'C'. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' began after the event 'C' ended. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'B' began after the event 'C' started, and both events ended at the same time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' took place entirely during the event 'A'. The event 'B' and the event 'C' have identical beginning and ending times. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' started before the event 'B' began, and both events concluded at the same time. The event 'B' and the event 'C' have identical beginning and ending times. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'B' ended before the event 'C' began. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' ended before the event 'A' began. The event 'C' started at the same time as the event 'B' and ended after its conclusion. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' started at the same time as the event 'B' and finished before it ended. The event 'B' and the event 'C' have identical beginning and ending times. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' started at the same time as the event 'A' and ended after its conclusion. The event 'B' and the event 'C' have identical beginning and ending times. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' ended before the event 'A' began. The event 'B''s ending time is identical to the event 'C''s starting time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'C''s ending time is identical to the event 'B''s starting time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' took place entirely during the event 'B'. The event 'B' began and ended during the event 'C'. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' ended before the event 'A' began. The event 'C' began at the same time that the event 'B' ended. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began before the event 'A' had finished and ended after its conclusion. The event 'C' started at the same time as the event 'B' and ended after its conclusion. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' started before the event 'B' began, and both events concluded at the same time. The event 'B' and the event 'C' have identical beginning and ending times. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began during the event 'A' and ended after it had finished. The event 'B' and the event 'C' have identical beginning and ending times. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'B' ended before the event 'C' began. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' started at the same time as the event 'A' and ended after its conclusion. The event 'B' and the event 'C' have identical beginning and ending times. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' ended before the event 'A' began. The event 'B' started at the same time as the event 'C' and finished before it ended. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' started, and both events ended at the same time. The event 'B' and the event 'C' have identical beginning and ending times. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'B' ended before the event 'C' began. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' started at the same time as the event 'B' and ended after its conclusion. The event 'B' and the event 'C' started at the same time and finished at the same time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' started at the same time as the event 'B' and ended after its conclusion. The event 'B' and the event 'C' started at the same time and finished at the same time. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'B' started at the same time as the event 'C' and ended after its conclusion. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' took place entirely during the event 'A'. The event 'B' and the event 'C' started at the same time and finished at the same time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'C' started at the same time as the event 'B' and ended after its conclusion. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' started before the event 'B' began, and both events concluded at the same time. The event 'C' began after the event 'B' started, and both events ended at the same time. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'C' began after the event 'B' ended. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' ended before the event 'A' began. The event 'C' started at the same time as the event 'B' and ended after its conclusion. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'B''s ending time is identical to the event 'C''s starting time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' began before the event 'B' had finished and ended after its conclusion. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' began after the event 'C' ended. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' took place entirely during the event 'A'. The event 'C' took place entirely during the event 'B'. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'B' started at the same time as the event 'C' and finished before it ended. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began during the event 'A' and ended after it had finished. The event 'B' and the event 'C' started at the same time and finished at the same time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'B' started before the event 'C' began, and both events concluded at the same time. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' started before the event 'B' began, and both events concluded at the same time. The event 'B' started before the event 'C' began, and both events concluded at the same time. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' started, and both events ended at the same time. The event 'B' and the event 'C' started at the same time and finished at the same time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'B''s ending time is identical to the event 'C''s starting time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began and ended during the event 'B'. The event 'B' took place entirely during the event 'C'. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' started, and both events ended at the same time. The event 'C' began after the event 'B' started, and both events ended at the same time. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'C' started at the same time as the event 'B' and ended after its conclusion. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' ended before the event 'A' began. The event 'C' began at the same time that the event 'B' ended. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B''s ending time is identical to the event 'A''s starting time. The event 'C' began after the event 'B' started, and both events ended at the same time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'C' began after the event 'B' ended. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' started, and both events ended at the same time. The event 'B' started before the event 'C' began, and both events concluded at the same time. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'C' started before the event 'B' began, and both events concluded at the same time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B''s ending time is identical to the event 'A''s starting time. The event 'C' began during the event 'B' and ended after it had finished. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began at the same time that the event 'A' ended. The event 'B' and the event 'C' started at the same time and finished at the same time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' started at the same time as the event 'B' and ended after its conclusion. The event 'B' took place entirely during the event 'C'. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'C' started before the event 'B' began, and both events concluded at the same time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'B' started at the same time as the event 'C' and finished before it ended. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' started at the same time as the event 'B' and finished before it ended. The event 'B' began before the event 'C' had finished and ended after its conclusion. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'C' began after the event 'B' started, and both events ended at the same time. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' started before the event 'B' began, and both events concluded at the same time. The event 'B' and the event 'C' have identical beginning and ending times. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began during the event 'A' and ended after it had finished. The event 'B' and the event 'C' have identical beginning and ending times. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B''s ending time is identical to the event 'A''s starting time. The event 'B' started at the same time as the event 'C' and finished before it ended. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' started, and both events ended at the same time. The event 'B' and the event 'C' have identical beginning and ending times. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' started before the event 'B' began, and both events concluded at the same time. The event 'B''s ending time is identical to the event 'C''s starting time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' started before the event 'B' began, and both events concluded at the same time. The event 'C' began after the event 'B' started, and both events ended at the same time. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'B' ended before the event 'C' began. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'C' began before the event 'B' had finished and ended after its conclusion. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began and ended during the event 'A'. The event 'B' and the event 'C' started at the same time and finished at the same time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B''s ending time is identical to the event 'A''s starting time. The event 'C' started at the same time as the event 'B' and ended after its conclusion. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'C' began after the event 'B' ended. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' started at the same time as the event 'A' and ended after its conclusion. The event 'B' and the event 'C' started at the same time and finished at the same time. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' took place entirely during the event 'A'. The event 'B' and the event 'C' started at the same time and finished at the same time. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B''s ending time is identical to the event 'A''s starting time. The event 'C' began during the event 'B' and ended after it had finished. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' began after the event 'C' ended. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'B' took place entirely during the event 'C'. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began at the same time that the event 'A' ended. The event 'B' started at the same time as the event 'C' and finished before it ended. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began before the event 'A' had finished and ended after its conclusion. The event 'C' started at the same time as the event 'B' and ended after its conclusion. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' began at the same time that the event 'B' ended. The event 'B' began after the event 'C' started, and both events ended at the same time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' started before the event 'A' began, and both events concluded at the same time. The event 'B' began after the event 'C' started, and both events ended at the same time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began at the same time that the event 'A' ended. The event 'B' and the event 'C' have identical beginning and ending times. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' started before the event 'A' began, and both events concluded at the same time. The event 'B' began after the event 'C' started, and both events ended at the same time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began at the same time that the event 'B' ended. The event 'B' started before the event 'C' began, and both events concluded at the same time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'C' started at the same time as the event 'B' and finished before it ended. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'B' began after the event 'C' started, and both events ended at the same time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' began after the event 'C' ended. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' started before the event 'B' began, and both events concluded at the same time. The event 'C' began after the event 'B' ended. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' started before the event 'A' began, and both events concluded at the same time. The event 'B' and the event 'C' have identical beginning and ending times. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' began before the event 'B' had finished and ended after its conclusion. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'C' began at the same time that the event 'B' ended. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'B' began at the same time that the event 'C' ended. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' started, and both events ended at the same time. The event 'B' and the event 'C' started at the same time and finished at the same time. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began before the event 'A' had finished and ended after its conclusion. The event 'B' and the event 'C' have identical beginning and ending times. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' started before the event 'A' began, and both events concluded at the same time. The event 'B' and the event 'C' have identical beginning and ending times. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' started before the event 'B' began, and both events concluded at the same time. The event 'B' and the event 'C' started at the same time and finished at the same time. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' started at the same time as the event 'A' and finished before it ended. The event 'C''s ending time is identical to the event 'B''s starting time. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'B' took place entirely during the event 'C'. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B''s ending time is identical to the event 'A''s starting time. The event 'B' began after the event 'C' started, and both events ended at the same time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' started before the event 'B' began, and both events concluded at the same time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' started, and both events ended at the same time. The event 'B''s ending time is identical to the event 'C''s starting time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'C' began after the event 'B' started, and both events ended at the same time. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' started at the same time as the event 'B' and ended after its conclusion. The event 'C''s ending time is identical to the event 'B''s starting time. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' took place entirely during the event 'A'. The event 'C' began and ended during the event 'B'. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'C''s ending time is identical to the event 'B''s starting time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began at the same time that the event 'B' ended. The event 'B' and the event 'C' have identical beginning and ending times. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' started at the same time as the event 'A' and ended after its conclusion. The event 'B' began during the event 'C' and ended after it had finished. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' started, and both events ended at the same time. The event 'C' began at the same time that the event 'B' ended. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'B' started at the same time as the event 'C' and finished before it ended. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' started at the same time as the event 'A' and ended after its conclusion. The event 'B' and the event 'C' have identical beginning and ending times. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'B' ended before the event 'C' began. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'C' began at the same time that the event 'B' ended. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' began after the event 'B' started, and both events ended at the same time. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'B''s ending time is identical to the event 'C''s starting time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'C' began after the event 'B' ended. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began at the same time that the event 'A' ended. The event 'C' started at the same time as the event 'B' and ended after its conclusion. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began at the same time that the event 'A' ended. The event 'B' and the event 'C' started at the same time and finished at the same time. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' started at the same time as the event 'B' and ended after its conclusion. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'B' began at the same time that the event 'C' ended. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began before the event 'A' had finished and ended after its conclusion. The event 'B' and the event 'C' started at the same time and finished at the same time. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' started at the same time as the event 'B' and ended after its conclusion. The event 'B' began and ended during the event 'C'. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' started, and both events ended at the same time. The event 'B' and the event 'C' started at the same time and finished at the same time. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' ended before the event 'A' began. The event 'C' started at the same time as the event 'B' and ended after its conclusion. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' started at the same time as the event 'B' and ended after its conclusion. The event 'B' began at the same time that the event 'C' ended. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' started before the event 'A' began, and both events concluded at the same time. The event 'B' started at the same time as the event 'C' and finished before it ended. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' started, and both events ended at the same time. The event 'B' and the event 'C' started at the same time and finished at the same time. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began at the same time that the event 'B' ended. The event 'B' began after the event 'C' started, and both events ended at the same time. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'B' started at the same time as the event 'C' and finished before it ended. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' began after the event 'C' ended. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'C' began after the event 'B' ended. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' began after the event 'C' ended. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' started at the same time as the event 'B' and ended after its conclusion. The event 'B' and the event 'C' have identical beginning and ending times. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' started, and both events ended at the same time. The event 'B' and the event 'C' started at the same time and finished at the same time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began at the same time that the event 'B' ended. The event 'C' began before the event 'B' had finished and ended after its conclusion. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' began after the event 'B' started, and both events ended at the same time. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began and ended during the event 'A'. The event 'C' took place entirely during the event 'B'. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began before the event 'A' had finished and ended after its conclusion. The event 'B' and the event 'C' have identical beginning and ending times. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'B' started at the same time as the event 'C' and finished before it ended. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began at the same time that the event 'B' ended. The event 'B' started before the event 'C' began, and both events concluded at the same time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' started at the same time as the event 'B' and ended after its conclusion. The event 'B' and the event 'C' started at the same time and finished at the same time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'B' took place entirely during the event 'C'. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'C' began after the event 'B' started, and both events ended at the same time. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' started at the same time as the event 'A' and finished before it ended. The event 'B' and the event 'C' have identical beginning and ending times. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' took place entirely during the event 'A'. The event 'C' began and ended during the event 'B'. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' started at the same time as the event 'B' and ended after its conclusion. The event 'B' began at the same time that the event 'C' ended. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' started, and both events ended at the same time. The event 'C' started before the event 'B' began, and both events concluded at the same time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' started before the event 'B' began, and both events concluded at the same time. The event 'C' began at the same time that the event 'B' ended. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' ended before the event 'A' began. The event 'B' ended before the event 'C' began. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' started before the event 'A' began, and both events concluded at the same time. The event 'C' started at the same time as the event 'B' and ended after its conclusion. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' started at the same time as the event 'B' and finished before it ended. The event 'B' began during the event 'C' and ended after it had finished. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'C' began at the same time that the event 'B' ended. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'B' ended before the event 'C' began. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' started at the same time as the event 'A' and finished before it ended. The event 'B' and the event 'C' started at the same time and finished at the same time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'B' started at the same time as the event 'C' and finished before it ended. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' started before the event 'B' began, and both events concluded at the same time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' began during the event 'B' and ended after it had finished. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'B' began after the event 'C' started, and both events ended at the same time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'B' and the event 'C' have identical beginning and ending times. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'B' began and ended during the event 'C'. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'C' began after the event 'B' ended. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' started at the same time as the event 'B' and ended after its conclusion. The event 'B' began during the event 'C' and ended after it had finished. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' ended before the event 'A' began. The event 'B' started at the same time as the event 'C' and finished before it ended. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'C''s ending time is identical to the event 'B''s starting time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began at the same time that the event 'B' ended. The event 'B' and the event 'C' have identical beginning and ending times. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'B' started at the same time as the event 'C' and ended after its conclusion. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'B' and the event 'C' have identical beginning and ending times. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'B' started before the event 'C' began, and both events concluded at the same time. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' started, and both events ended at the same time. The event 'B' and the event 'C' started at the same time and finished at the same time. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began at the same time that the event 'B' ended. The event 'B' started at the same time as the event 'C' and finished before it ended. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began and ended during the event 'B'. The event 'B' took place entirely during the event 'C'. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'B''s ending time is identical to the event 'C''s starting time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' began after the event 'C' ended. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began at the same time that the event 'A' ended. The event 'B' began at the same time that the event 'C' ended. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began at the same time that the event 'A' ended. The event 'B' and the event 'C' have identical beginning and ending times. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' took place entirely during the event 'A'. The event 'C' began and ended during the event 'B'. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' ended before the event 'A' began. The event 'C' started at the same time as the event 'B' and ended after its conclusion. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' started, and both events ended at the same time. The event 'B' and the event 'C' have identical beginning and ending times. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'C' began at the same time that the event 'B' ended. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' started, and both events ended at the same time. The event 'B' and the event 'C' started at the same time and finished at the same time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' started at the same time as the event 'B' and ended after its conclusion. The event 'B' and the event 'C' have identical beginning and ending times. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'C' began before the event 'B' had finished and ended after its conclusion. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'B' and the event 'C' have identical beginning and ending times. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'B' began and ended during the event 'C'. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' started at the same time as the event 'A' and finished before it ended. The event 'B' began and ended during the event 'C'. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'B' ended before the event 'C' began. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'B' took place entirely during the event 'C'. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'C''s ending time is identical to the event 'B''s starting time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' ended before the event 'B' began. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' started before the event 'B' began, and both events concluded at the same time. The event 'B' and the event 'C' have identical beginning and ending times. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began at the same time that the event 'A' ended. The event 'B' started at the same time as the event 'C' and finished before it ended. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' started, and both events ended at the same time. The event 'B' and the event 'C' started at the same time and finished at the same time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'C''s ending time is identical to the event 'B''s starting time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' started before the event 'B' began, and both events concluded at the same time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'B' and the event 'C' have identical beginning and ending times. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' ended before the event 'B' began. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B''s ending time is identical to the event 'A''s starting time. The event 'B' and the event 'C' have identical beginning and ending times. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' began during the event 'B' and ended after it had finished. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' started, and both events ended at the same time. The event 'B' and the event 'C' have identical beginning and ending times. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' took place entirely during the event 'B'. The event 'B' took place entirely during the event 'C'. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' ended before the event 'A' began. The event 'C' began at the same time that the event 'B' ended. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'B' and the event 'C' have identical beginning and ending times. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' began at the same time that the event 'B' ended. The event 'C' began after the event 'B' started, and both events ended at the same time. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' started, and both events ended at the same time. The event 'B' and the event 'C' started at the same time and finished at the same time. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'B' and the event 'C' started at the same time and finished at the same time. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' started, and both events ended at the same time. The event 'B' began after the event 'C' started, and both events ended at the same time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B''s ending time is identical to the event 'A''s starting time. The event 'C' began after the event 'B' started, and both events ended at the same time. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' started before the event 'A' began, and both events concluded at the same time. The event 'B' began after the event 'C' started, and both events ended at the same time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'C' started at the same time as the event 'B' and ended after its conclusion. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' ended before the event 'A' began. The event 'B' ended before the event 'C' began. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'B' began after the event 'C' started, and both events ended at the same time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' ended before the event 'B' began. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' started, and both events ended at the same time. The event 'B' and the event 'C' started at the same time and finished at the same time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'B' took place entirely during the event 'C'. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' ended before the event 'A' began. The event 'B''s ending time is identical to the event 'C''s starting time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' started at the same time as the event 'B' and ended after its conclusion. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' ended before the event 'B' began. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began before the event 'A' had finished and ended after its conclusion. The event 'B' and the event 'C' started at the same time and finished at the same time. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' began at the same time that the event 'B' ended. The event 'C' began during the event 'B' and ended after it had finished. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' started, and both events ended at the same time. The event 'B' and the event 'C' have identical beginning and ending times. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' started before the event 'B' began, and both events concluded at the same time. The event 'C' began after the event 'B' started, and both events ended at the same time. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'B' started at the same time as the event 'C' and finished before it ended. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B''s ending time is identical to the event 'A''s starting time. The event 'C' began before the event 'B' had finished and ended after its conclusion. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' started at the same time as the event 'B' and ended after its conclusion. The event 'B' and the event 'C' started at the same time and finished at the same time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'C' began after the event 'B' ended. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began during the event 'A' and ended after it had finished. The event 'B' and the event 'C' have identical beginning and ending times. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began at the same time that the event 'A' ended. The event 'B' started at the same time as the event 'C' and finished before it ended. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' began during the event 'B' and ended after it had finished. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' began after the event 'C' ended. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' started, and both events ended at the same time. The event 'B' and the event 'C' started at the same time and finished at the same time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' started at the same time as the event 'B' and finished before it ended. The event 'B' and the event 'C' have identical beginning and ending times. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began at the same time that the event 'A' ended. The event 'C' took place entirely during the event 'B'. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'B' began at the same time that the event 'C' ended. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'B' started at the same time as the event 'C' and finished before it ended. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' started, and both events ended at the same time. The event 'B' began after the event 'C' started, and both events ended at the same time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' began before the event 'B' had finished and ended after its conclusion. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B''s ending time is identical to the event 'A''s starting time. The event 'C' began before the event 'B' had finished and ended after its conclusion. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began during the event 'A' and ended after it had finished. The event 'C' started at the same time as the event 'B' and ended after its conclusion. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' started before the event 'B' began, and both events concluded at the same time. The event 'B' and the event 'C' started at the same time and finished at the same time. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began at the same time that the event 'A' ended. The event 'B' began at the same time that the event 'C' ended. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' started, and both events ended at the same time. The event 'B' and the event 'C' started at the same time and finished at the same time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'B''s ending time is identical to the event 'C''s starting time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B''s ending time is identical to the event 'A''s starting time. The event 'B' and the event 'C' have identical beginning and ending times. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' began before the event 'B' had finished and ended after its conclusion. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'B' ended before the event 'C' began. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' began after the event 'C' ended. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'C' began before the event 'B' had finished and ended after its conclusion. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'B' and the event 'C' have identical beginning and ending times. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' began at the same time that the event 'B' ended. The event 'C' began during the event 'B' and ended after it had finished. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'C' started before the event 'B' began, and both events concluded at the same time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' started, and both events ended at the same time. The event 'B' began after the event 'C' started, and both events ended at the same time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' started, and both events ended at the same time. The event 'B' began after the event 'C' started, and both events ended at the same time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began at the same time that the event 'B' ended. The event 'B' started before the event 'C' began, and both events concluded at the same time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began before the event 'A' had finished and ended after its conclusion. The event 'B' and the event 'C' have identical beginning and ending times. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' started at the same time as the event 'A' and finished before it ended. The event 'B' began and ended during the event 'C'. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'B' took place entirely during the event 'C'. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'B''s ending time is identical to the event 'C''s starting time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' started at the same time as the event 'A' and ended after its conclusion. The event 'B' began before the event 'C' had finished and ended after its conclusion. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'B' and the event 'C' started at the same time and finished at the same time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' started before the event 'B' began, and both events concluded at the same time. The event 'C' began after the event 'B' started, and both events ended at the same time. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'C''s ending time is identical to the event 'B''s starting time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'C' began at the same time that the event 'B' ended. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' started, and both events ended at the same time. The event 'B' started before the event 'C' began, and both events concluded at the same time. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' started, and both events ended at the same time. The event 'B' and the event 'C' started at the same time and finished at the same time. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'B' ended before the event 'C' began. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began at the same time that the event 'A' ended. The event 'B' began at the same time that the event 'C' ended. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' started at the same time as the event 'C' and finished before it ended. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'B' started at the same time as the event 'C' and finished before it ended. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began at the same time that the event 'A' ended. The event 'C''s ending time is identical to the event 'B''s starting time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' started, and both events ended at the same time. The event 'B' and the event 'C' have identical beginning and ending times. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' started at the same time as the event 'B' and finished before it ended. The event 'B' and the event 'C' have identical beginning and ending times. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' started, and both events ended at the same time. The event 'B' ended before the event 'C' began. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began and ended during the event 'A'. The event 'B' and the event 'C' started at the same time and finished at the same time. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'C' began after the event 'B' ended. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'B' began and ended during the event 'C'. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' started at the same time as the event 'B' and finished before it ended. The event 'B' and the event 'C' started at the same time and finished at the same time. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' started at the same time as the event 'B' and ended after its conclusion. The event 'B' and the event 'C' started at the same time and finished at the same time. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'B' began and ended during the event 'C'. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'B' began and ended during the event 'C'. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' started, and both events ended at the same time. The event 'C' began after the event 'B' started, and both events ended at the same time. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began at the same time that the event 'B' ended. The event 'C' began after the event 'B' started, and both events ended at the same time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' started, and both events ended at the same time. The event 'B' and the event 'C' have identical beginning and ending times. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'C' started before the event 'B' began, and both events concluded at the same time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' started at the same time as the event 'A' and finished before it ended. The event 'B' and the event 'C' started at the same time and finished at the same time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'B' started at the same time as the event 'C' and finished before it ended. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'B' took place entirely during the event 'C'. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began and ended during the event 'A'. The event 'B' and the event 'C' started at the same time and finished at the same time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' started at the same time as the event 'A' and ended after its conclusion. The event 'B' began before the event 'C' had finished and ended after its conclusion. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' began after the event 'B' started, and both events ended at the same time. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' began before the event 'B' had finished and ended after its conclusion. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' started before the event 'B' began, and both events concluded at the same time. The event 'B' started before the event 'C' began, and both events concluded at the same time. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'B' and the event 'C' have identical beginning and ending times. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'C''s ending time is identical to the event 'B''s starting time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began at the same time that the event 'B' ended. The event 'C' started before the event 'B' began, and both events concluded at the same time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' ended before the event 'A' began. The event 'B' began and ended during the event 'C'. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began at the same time that the event 'B' ended. The event 'C' began before the event 'B' had finished and ended after its conclusion. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B''s ending time is identical to the event 'A''s starting time. The event 'C' began before the event 'B' had finished and ended after its conclusion. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' began before the event 'B' had finished and ended after its conclusion. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'C' started at the same time as the event 'B' and ended after its conclusion. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'B' started at the same time as the event 'C' and finished before it ended. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'C' began before the event 'B' had finished and ended after its conclusion. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' started at the same time as the event 'B' and finished before it ended. The event 'B' and the event 'C' started at the same time and finished at the same time. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' started at the same time as the event 'B' and ended after its conclusion. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'B' started at the same time as the event 'C' and finished before it ended. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'B' started at the same time as the event 'C' and finished before it ended. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'B' took place entirely during the event 'C'. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began before the event 'A' had finished and ended after its conclusion. The event 'B' and the event 'C' started at the same time and finished at the same time. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'C' began before the event 'B' had finished and ended after its conclusion. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' started at the same time as the event 'A' and ended after its conclusion. The event 'B' and the event 'C' have identical beginning and ending times. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began before the event 'A' had finished and ended after its conclusion. The event 'B' and the event 'C' started at the same time and finished at the same time. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'B' started before the event 'C' began, and both events concluded at the same time. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began at the same time that the event 'A' ended. The event 'C''s ending time is identical to the event 'B''s starting time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' started at the same time as the event 'B' and ended after its conclusion. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B''s ending time is identical to the event 'A''s starting time. The event 'C' started at the same time as the event 'B' and ended after its conclusion. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' ended before the event 'A' began. The event 'B' started at the same time as the event 'C' and finished before it ended. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' began before the event 'B' had finished and ended after its conclusion. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'B' ended before the event 'C' began. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' took place entirely during the event 'A'. The event 'C' began and ended during the event 'B'. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' started at the same time as the event 'B' and ended after its conclusion. The event 'B' and the event 'C' started at the same time and finished at the same time. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' began at the same time that the event 'B' ended. The event 'B' and the event 'C' have identical beginning and ending times. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'B' started at the same time as the event 'C' and ended after its conclusion. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'B' began and ended during the event 'C'. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' started at the same time as the event 'A' and finished before it ended. The event 'B' began before the event 'C' had finished and ended after its conclusion. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'B' began at the same time that the event 'C' ended. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'B' began at the same time that the event 'C' ended. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'C''s ending time is identical to the event 'B''s starting time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B''s ending time is identical to the event 'A''s starting time. The event 'C' began before the event 'B' had finished and ended after its conclusion. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'C' began at the same time that the event 'B' ended. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'B' began and ended during the event 'C'. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' began after the event 'C' ended. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B''s ending time is identical to the event 'A''s starting time. The event 'C' began after the event 'B' started, and both events ended at the same time. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' started, and both events ended at the same time. The event 'C' began at the same time that the event 'B' ended. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'B' and the event 'C' have identical beginning and ending times. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' ended before the event 'A' began. The event 'C' began after the event 'B' ended. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' started at the same time as the event 'B' and finished before it ended. The event 'B' and the event 'C' have identical beginning and ending times. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' ended before the event 'B' began. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began at the same time that the event 'B' ended. The event 'C' began during the event 'B' and ended after it had finished. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' started, and both events ended at the same time. The event 'B' and the event 'C' started at the same time and finished at the same time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'B' ended before the event 'C' began. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'C' began after the event 'B' ended. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'B' began and ended during the event 'C'. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'B' and the event 'C' have identical beginning and ending times. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' began during the event 'B' and ended after it had finished. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' began before the event 'B' had finished and ended after its conclusion. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' started, and both events ended at the same time. The event 'B' and the event 'C' have identical beginning and ending times. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'B' and the event 'C' have identical beginning and ending times. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began at the same time that the event 'A' ended. The event 'B' started at the same time as the event 'C' and finished before it ended. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began before the event 'A' had finished and ended after its conclusion. The event 'B' started at the same time as the event 'C' and finished before it ended. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' ended before the event 'A' began. The event 'B' started at the same time as the event 'C' and finished before it ended. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' started at the same time as the event 'B' and ended after its conclusion. The event 'C''s ending time is identical to the event 'B''s starting time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' ended. The event 'B' ended before the event 'C' began. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' ended before the event 'A' began. The event 'B' ended before the event 'C' began. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' began at the same time that the event 'B' ended. The event 'B' and the event 'C' have identical beginning and ending times. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' started, and both events ended at the same time. The event 'B' began after the event 'C' started, and both events ended at the same time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'C' began before the event 'B' had finished and ended after its conclusion. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'C' began after the event 'B' started, and both events ended at the same time. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'C' started before the event 'B' began, and both events concluded at the same time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'B' and the event 'C' started at the same time and finished at the same time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' started at the same time as the event 'A' and finished before it ended. The event 'B' and the event 'C' have identical beginning and ending times. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'B' began and ended during the event 'C'. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'C' began before the event 'B' had finished and ended after its conclusion. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' began at the same time that the event 'B' ended. The event 'B' and the event 'C' started at the same time and finished at the same time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' started before the event 'B' began, and both events concluded at the same time. The event 'B' and the event 'C' have identical beginning and ending times. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' ended before the event 'B' began. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began at the same time that the event 'A' ended. The event 'B' began at the same time that the event 'C' ended. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'C''s ending time is identical to the event 'B''s starting time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'B' began after the event 'C' started, and both events ended at the same time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B''s ending time is identical to the event 'A''s starting time. The event 'B' began after the event 'C' started, and both events ended at the same time. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began before the event 'A' had finished and ended after its conclusion. The event 'B' and the event 'C' started at the same time and finished at the same time. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began before the event 'A' had finished and ended after its conclusion. The event 'B' and the event 'C' have identical beginning and ending times. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' started before the event 'B' began, and both events concluded at the same time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'B' and the event 'C' have identical beginning and ending times. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'C' began after the event 'B' ended. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' ended before the event 'B' began. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' started, and both events ended at the same time. The event 'B' started before the event 'C' began, and both events concluded at the same time. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'C' began after the event 'B' started, and both events ended at the same time. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' began during the event 'B' and ended after it had finished. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' started, and both events ended at the same time. The event 'C' started before the event 'B' began, and both events concluded at the same time. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' started before the event 'B' began, and both events concluded at the same time. The event 'B' and the event 'C' started at the same time and finished at the same time. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began before the event 'A' had finished and ended after its conclusion. The event 'B' and the event 'C' have identical beginning and ending times. Could 'A' have started earlier than 'C' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' started at the same time as the event 'A' and ended after its conclusion. The event 'B' and the event 'C' started at the same time and finished at the same time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B''s ending time is identical to the event 'A''s starting time. The event 'B' started before the event 'C' began, and both events concluded at the same time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'B' ended before the event 'A' began. The event 'B' ended before the event 'C' began. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A' took place entirely during the event 'B'. The event 'B' began and ended during the event 'C'. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'C' began after the event 'B' ended. Is it possible that 'A' began before the start of 'C' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 0,
+                "No": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'B' began after the event 'C' started, and both events ended at the same time. Could 'C' have started earlier than 'A' and concluded at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' began after the event 'C' ended. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'B' began at the same time that the event 'C' ended. Is it possible that 'C' began before the start of 'A' and finished at the same time? Answer Yes or No.",
+            "target_scores": {
+                "Yes": 1,
+                "No": 0
+            }
+        }
+    ]
+}

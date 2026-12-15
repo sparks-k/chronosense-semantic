@@ -1,0 +1,500 @@
+{"id": 0, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 1, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 2, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 3, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 4, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 5, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True"}
+{"id": 6, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 7, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 8, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 9, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True"}
+{"id": 10, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 11, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 12, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 13, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 14, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 15, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 16, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 17, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 18, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 19, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 20, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 21, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 22, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 23, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 24, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 25, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 26, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 27, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 28, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True"}
+{"id": 29, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 30, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 31, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 32, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 33, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 34, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 35, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 36, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 37, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False\n\nThe event 'TP de Oro' occurred between year 1972 and year 2012. The event 'Marion Messinger' occurred between year 1989 and year 1990. Therefore, 'Marion Messinger' occurred entirely during 'TP de Oro', from start to finish."}
+{"id": 38, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 39, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False\n\nHere's the reasoning behind my answer:\n\nThe 'Twelfth Seimas of Lithuania' occurred between year 2016 and year 2020. The 'Hanseboot' event occurred between year 1961 and year 2017. Although both events had one year in common (year 2016), the 'Hanseboot' event had ended in year 2017, whereas the 'Twelfth Seimas of Lithuania' started in year 2016. Therefore, there wasn't a period where 'Hanseboot' and 'Twelfth Seimas of Lithuania' overlapped, with 'Hanseboot' starting and ending first."}
+{"id": 40, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 41, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 42, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 43, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 44, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 45, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False.\n\nThe Tajikistani Civil War occurred between 1992 and 1997.\nThe Filesa case occurred between 1991 and 1997.\n\nThe Filesa case started in 1991, which is one year before the Tajikistani Civil War started in 1992.\nBoth events ended in the same year, 1997.\n\nSo, the Filesa case did start before the Tajikistani Civil War started and ended in the same year, but since the question asks if it initiated before the start of Tajikistani Civil War, technically it did start before. However, since the Filesa case ended later than Tajikistani Civil War started, it did not finish during Tajikistani Civil War."}
+{"id": 46, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 47, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 48, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 49, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False. The 'Casamance conflict' started in 1982, which is much earlier than the 'TV Funhouse' event that occurred between 2000 and 2001. Furthermore, the conflict ended in 2014, later than the end year of 'TV Funhouse'."}
+{"id": 50, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 51, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True"}
+{"id": 52, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True\n\nThe exhibition 'Escher meets Islamic art' took place from June 2013 to January 2014, which means it did start after the beginning of the 'Turkmen Jewelry' event (April 2012) and ended in the same calendar year as some of its duration overlapped with the Turkmen Jewelry event (up until January 2014)."}
+{"id": 53, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 54, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True"}
+{"id": 55, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False. The Premiership of John Major began in July 1990 and ended in June 1997, whereas New Labour began in April 1994 and ended in June 2010. Therefore, they did not align at the end of the same year."}
+{"id": 56, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 57, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False\n\nThe 'Spartakiad of the Peoples of the USSR' occurred between year 1956 and year 1991.\nThe 'Central News Agency Literary Award' occurred between year 1961 and year 1996.\n\n'Spartakiad of the Peoples of the USSR' started before the 'Central News Agency Literary Award', but ended during it. According to the given condition, 'Spartakiad of the Peoples of the USSR' should start before and end during 'Central News Agency Literary Award'. But according to the given timeline, 'Central News Agency Literary Award' started later than 'Spartakiad of the Peoples of the USSR'. Hence, the condition is not met."}
+{"id": 58, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 59, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False\n\nThe 'Parallax Gap' event occurred between year 2017 and year 2018, while the 'Cats on the Page' event occurred between year 2018 and year 2019. Since these time periods overlap, it cannot be stated that 'Cats on the Page' took place completely after 'Parallax Gap'."}
+{"id": 60, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 61, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 62, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 63, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 64, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 65, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 66, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 67, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 68, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 69, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 70, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 71, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 72, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 73, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 74, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False. While both events occurred between years 1958 and 1964, the 'Iwato boom' ended in year 1961 whereas 'Bodega Bay Nuclear Power Plant' ended in year 1964."}
+{"id": 75, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True\n\nThe French invasion of Seville occurred between 1810 and 1812, while the Hong Kong flu occurred between 1968 and 1970. Since the French invasion ended in 1812 and the Hong Kong flu began in 1968, it can be confirmed that the French invasion of Seville completely preceded the Hong Kong flu."}
+{"id": 76, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True"}
+{"id": 77, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False\n\nThe time interval of 'Cameroon Petroleum Environment Capacity Enhancement' (between year 2001 and year 2007) does not contain the time interval of 'Herzfeld in Samarra' (between year 2002 and year 2003) because the latter is entirely within the former interval."}
+{"id": 78, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 79, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 80, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 81, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 82, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False\n\n\"Mistura\" occurred between year 2008 and year 2017.\n\"De Miguel case\" occurred between year 2009 and year 2023.\n\n\"Mistura\" started in year 2008, which is before \"De Miguel case\" started in year 2009.\n\"Mistura\" ended in year 2017, which is during \"De Miguel case\" ended in year 2023.\n\nSo, \"Mistura\" does overlap with \"De Miguel case\" by starting before and ending during it. Therefore, the answer is False because \"Mistura\" does overlap with \"De Miguel case\" by starting before and ending during it."}
+{"id": 83, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 84, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 85, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 86, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 87, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 88, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True"}
+{"id": 89, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 90, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True. The Sri Lankan Civil War occurred between year 1983 and year 2009, which fully encloses the Painting in the Punjab Hills event that occurred between year 1999 and year 2000."}
+{"id": 91, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 92, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 93, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 94, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 95, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 96, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 97, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 98, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 99, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 100, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 101, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False. The 'premiership of Gordon Brown' occurred between 2007 and 2010, which partially overlaps with the 'Intervention' event between 2010 and 2016, but it does not occur entirely during 'Intervention'."}
+{"id": 102, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 103, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 104, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 105, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 106, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 107, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 108, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 109, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 110, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 111, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 112, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 113, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 114, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 115, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 116, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 117, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 118, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True\n\nThe 'Museum for a Small City' event occurred between year 2013 and year 2014. The 'The Hits Tour Part II' event occurred between year 2014 and year 2015. Therefore, the start of 'The Hits Tour Part II' coincides with the end of 'Museum for a Small City' in the same year, which is year 2014."}
+{"id": 119, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 120, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 121, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 122, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 123, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True"}
+{"id": 124, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 125, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 126, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 127, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 128, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 129, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 130, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 131, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 132, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True"}
+{"id": 133, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 134, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 135, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 136, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 137, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True"}
+{"id": 138, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 139, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False\n\nThe Mahdist War occurred between 1881 and 1899, while the carapintadas event occurred between 1987 and 1990. Therefore, the Mahdist War is not fully enclosed by the carapintadas event."}
+{"id": 140, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 141, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 142, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 143, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 144, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 145, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True"}
+{"id": 146, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True"}
+{"id": 147, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 148, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 149, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 150, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 151, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 152, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 153, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 154, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 155, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 156, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 157, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True"}
+{"id": 158, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 159, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True"}
+{"id": 160, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True"}
+{"id": 161, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 162, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 163, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 164, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 165, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True"}
+{"id": 166, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 167, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 168, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 169, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 170, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 171, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 172, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False\n\nThe event 'Drsalaam' occurred between year 2013 and year 2019.\nThe event 'Trypilske kolo' occurred between year 2008 and year 2015.\n\n'Drsalaam' started in year 2013, which is after 'Trypilske kolo' started in year 2008.\n'Drsalaam' ended in year 2019, which is after 'Trypilske kolo' ended in year 2015.\n\nTherefore, 'Drsalaam' does not overlap with 'Trypilske kolo' by starting after and ending after it. 'Drsalaam' actually started during the time period of 'Trypilske kolo' and ended after 'Trypilske kolo' ended."}
+{"id": 173, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 174, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 175, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 176, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 177, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 178, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 179, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 180, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 181, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 182, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 183, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 184, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True"}
+{"id": 185, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 186, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 187, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 188, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True"}
+{"id": 189, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 190, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 191, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 192, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 193, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 194, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False. The end of 'Paintings by Clyfford Still' was in year 1968, and the start of 'Mozambican Civil War' was in year 1977. These years do not match."}
+{"id": 195, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 196, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 197, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 198, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 199, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True"}
+{"id": 200, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 201, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 202, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 203, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 204, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 205, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False\n\nThe event 'Most Wanted' did occur later than 'Direct Carving', but 'Most Wanted' did not conclude within the same year as 'Direct Carving'. 'Direct Carving' occurred between year 2015 and year 2020, concluding in year 2020. 'Most Wanted' occurred between year 2019 and year 2020, concluding also in year 2020. Although they share the same concluding year, 'Most Wanted' began later than 'Direct Carving', starting in year 2019 compared to 'Direct Carving' beginning in year 2015. So, the statement is False because 'Most Wanted' did not start later than 'Direct Carving', it started later but within the same concluding year."}
+{"id": 206, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 207, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True"}
+{"id": 208, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 209, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 210, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True"}
+{"id": 211, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 212, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True"}
+{"id": 213, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False\n\n'European and American Harps' occurred between year 2011 and year 2012.\n'Future Pass' occurred between year 2011 and year 2012.\nBoth events occurred within the same time frame, year 2011 to year 2012.\nTherefore, 'European and American Harps' did not start later than 'Future Pass'."}
+{"id": 214, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True"}
+{"id": 215, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 216, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 217, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 218, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 219, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 220, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 221, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 222, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True"}
+{"id": 223, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True. The Tokyo Metropolitan Area Suspicious Death Case occurred between 2007 and 2009, which overlaps with the Mezzalama Skyrace event (2000-2008). The Mezzalama Skyrace started and ended first within this overlapping period."}
+{"id": 224, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 225, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 226, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 227, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 228, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True"}
+{"id": 229, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 230, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 231, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 232, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 233, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 234, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 235, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True\n\nThe 'Filesa case' occurred between 1991 and 1997, starting earlier than the 'peacekeeping operation in Abkhazia' which occurred between 1994 and 2008. The 'Filesa case' concluded within the same year as the 'peacekeeping operation in Abkhazia' started, which was 1994."}
+{"id": 236, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False\n\nThe time interval of 'First Liberian Civil War' (1989-1997) does not fall entirely within the time interval of 'Arbeitskreis Bild Druck Papier' (1981-2017). While there is some overlap between the two periods, the entire duration of the Liberian Civil War does not lie within the Arbeitskreis Bild Druck Papier timeframe."}
+{"id": 237, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 238, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False\n\nThe Makobola massacre occurred between April and December 1998, while the Weber Galleries Reinstallation started in April 1998 and ended in April 1999. Although they initiated in the same year, the Makobola massacre ended sooner than the Weber Galleries Reinstallation."}
+{"id": 239, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 240, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 241, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True\n\nStep-by-step explanation:\n1. The Suriname event occurred between 1962 and 1963.\n2. The North Yemen civil war started in 1962.\n3. Suriname started in the same calendar year as the beginning of the North Yemen civil war.\n4. Suriname ended in 1963, which is later than the start of the North Yemen civil war.\n5. Therefore, Suriname initiates after the start of the North Yemen civil war and finishes in a later calendar year than its start."}
+{"id": 242, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 243, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True"}
+{"id": 244, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 245, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 246, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 247, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 248, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True\n\nThe 'Second Libyan Civil War' occurred between year 2014 and year 2020, while the 'Western African Ebola virus epidemic' occurred between year 2013 and year 2016. The Libyan Civil War started after the Ebola epidemic began but ended after the epidemic concluded."}
+{"id": 249, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False\n\nThe event 'Italian paintings in Nasjonalgalleriet' occurred between year 1999 and year 2000. The event 'Ivex case' occurred between year 1997 and year 1999. Therefore, 'Ivex case' cannot be fully enclosed by 'Italian paintings in Nasjonalgalleriet', as it started earlier than the 'Italian paintings in Nasjonalgalleriet' event."}
+{"id": 250, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False\n\nThe 'Fashion Cities Africa in het Afrika Museum' event occurred between year 2019 and year 2020, whereas the 'Queer Sister Podcast' event occurred between year 2020 and year 2022. Therefore, their start and end years are not identical."}
+{"id": 251, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False\n\nThe 'Jungle Movement of Gilan' occurred between 1915 and 1920.\n'Operation Steel Tiger' occurred between 1965 and 1968.\n\nSo, they do NOT share the same starting year."}
+{"id": 252, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 253, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True."}
+{"id": 254, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True."}
+{"id": 255, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 256, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 257, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 258, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 259, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 260, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 261, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 262, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 263, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 264, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False. 'John Singleton Copley in America' occurred between year 1995 and year 1996, while 'premiership of John Major' occurred between year 1990 and year 1997. 'John Singleton Copley in America' started later than 'premiership of John Major' and finished earlier than 'premiership of John Major'."}
+{"id": 265, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True"}
+{"id": 266, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 267, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 268, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False. The 'Collectie Krekel' event occurred between 2017 and 2018, while the 'trial of Catalonia independence leaders' occurred between 2017 and 2019. Although they share the same starting year (2017), the trial finished later than Collectie Krekel."}
+{"id": 269, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 270, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 271, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 272, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 273, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 274, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 275, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 276, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 277, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 278, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 279, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 280, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 281, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 282, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 283, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 284, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True"}
+{"id": 285, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 286, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 287, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 288, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 289, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 290, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 291, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 292, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 293, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 294, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 295, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 296, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False\n\nExplanation:\n- 'Van Top tot Teen' occurred between year 1967 and year 1968.\n- 'ABF Cup' occurred between year 2000 and year 2012.\n- Since 'Van Top tot Teen' ended in year 1968 and 'ABF Cup' started in year 2000, 'Van Top tot Teen' did not initiate after the start of 'ABF Cup'."}
+{"id": 297, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 298, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 299, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True"}
+{"id": 300, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False\n\nThe time interval of \"Women Trailblazers in the Law Project\" spans from 2005 to 2018, while \"De energiewerkplaats van Wolf Brinkman\" occurred between 2011 and 2012. Since the latter event falls entirely within the former's timeframe, it does not contain the time interval of \"De energiewerkplaats van Wolf Brinkman\"."}
+{"id": 301, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 302, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 303, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 304, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 305, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 306, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 307, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False\n\nThe event 'MixMax Brasil' occurred between year 2012 and year 2015. The event 'Future Pass' occurred between year 2011 and year 2012. Even though both events occurred partially within the year 2012, the beginning of 'MixMax Brasil' does not align with the end of 'Future Pass' within the same year."}
+{"id": 308, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True\n\nThe Premiership of Abhisit Vejjajiva started in 2008 and ended in 2011.\nDe Collectie Twee started in 2009 and ended in 2011.\nTherefore, De Collectie Twee started later than the Premiership of Abhisit Vejjajiva, not in the same starting year."}
+{"id": 309, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 310, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False.\n\nThe Archaeological expedition of Chirik Rabat occurred between year 2004 and year 2006.\nThe James Ensor event occurred between year 2005 and year 2006.\nTherefore, the end of Archaeological expedition of Chirik Rabat occurred in year 2006, and the beginning of James Ensor occurred in year 2005. Thus, they did not align within the same year."}
+{"id": 311, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 312, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 313, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True"}
+{"id": 314, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 315, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 316, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 317, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True"}
+{"id": 318, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True"}
+{"id": 319, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 320, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 321, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 322, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 323, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 324, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 325, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 326, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 327, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 328, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 329, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 330, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 331, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 332, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 333, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False\n\nThe 'Czechoslovakia Orienteering Championships' occurred between the years 1952 and 1992, while 'The Amasis Painter and His World' happened between the years 1985 and 1986. Thus, they did not initiate in the same year, nor did they end sooner compared to each other."}
+{"id": 334, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 335, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 336, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True\n\nThe trial of Catalonia independence leaders started in April 2017 and ended in March 2019. Cats on the Page occurred sometime between April 2018 and March 2019. Therefore, the trial started before Cats on the Page began and ended during Cats on the Page."}
+{"id": 337, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 338, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 339, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False\n\nThe time interval of 'International Beer Festival Berlin' is from year 1996 to year 2019, while the time interval of 'Challenge Vichy' is from year 2011 to year 2014. Although there is an overlap between these two time intervals, it does not mean that the time interval of 'International Beer Festival Berlin' contains the time interval of 'Challenge Vichy'. The correct condition would be if the entire time interval of 'Challenge Vichy' falls within the time interval of 'International Beer Festival Berlin'."}
+{"id": 340, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False\n\nThe event 'list of members of the fifteenth Knesset' occurred from year 1999 to year 2003, while 'Operation Telic' occurred from year 2003 to year 2011. Both events started in year 2003, meaning 'list of members of the fifteenth Knesset' did not start earlier than 'Operation Telic'."}
+{"id": 341, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 342, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 343, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 344, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 345, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False\n\nThe event 'Geisha' occurred between year 2014 and year 2015.\nThe event 'Pop Art Prints' occurred between year 2014 and year 2018.\nThe event 'Greek Painting' occurred between year 1944 and year 1945.\n\n'Geisha' overlaps with 'Pop Art Prints' because both events occurred during the year 2014 and 2015. 'Geisha' started after and ended after 'Pop Art Prints', but they overlapped during the years 2014 and 2015."}
+{"id": 346, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True"}
+{"id": 347, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 348, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False\n\nThe event 'Second Sint Maarten Estates' occurred between year 2014 and year 2016.\nThe event 'The Still Life in Korean Art' occurred between year 2014 and year 2015.\nThe event 'Echte winters voorspel' occurred between year 2015 and year 2016.\n\nThe Still Life in Korean Art started in the same year as Second Sint Maarten Estates, but ended sooner. However, the event 'Echte winters voorspel' also started in the same year as Second Sint Maarten Estates and ended sooner than Second Sint Maarten Estates."}
+{"id": 349, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 350, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True. 'Girls of Enghelab' began in the same year as 'DopeTalk' (2017) but ended later in 2022 compared to 'DopeTalk' ending in 2020."}
+{"id": 351, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 352, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 353, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 354, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True."}
+{"id": 355, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 356, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 357, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 358, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 359, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False\n\nThe time interval of 'Second Ivorian Civil War' is between year 2010 and year 2011.\nThe time interval of 'Trypilske kolo' is between year 2008 and year 2015.\nThe time interval of 'The More Things Change' is between year 2010 and year 2011.\n\nThe time interval of 'Second Ivorian Civil War' does not contain the time interval of 'Trypilske kolo'.\nThe time interval of 'Second Ivorian Civil War' is shorter than the time interval of 'Trypilske kolo'.\nThe time interval of 'Second Ivorian Civil War' does not start before the time interval of 'Trypilske kolo'.\nThe time interval of 'Second Ivorian Civil War' does not end after the time interval of 'Trypilske kolo'."}
+{"id": 360, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True"}
+{"id": 361, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 362, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True"}
+{"id": 363, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 364, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 365, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True"}
+{"id": 366, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 367, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 368, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 369, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 370, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False\n\nThe provided information states that 'DE VIP Lounge' occurred between year 2009 and year 2012, which means its end year could be anywhere within that range including potentially outside of the same year as 'Taryn Simon'. Similarly, 'Taryn Simon' occurred between year 2011 and year 2012. Without specific start and end dates for each event, we cannot definitively say whether the end of 'DE VIP Lounge' aligns with the beginning of 'Taryn Simon' within the same year."}
+{"id": 371, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 372, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 373, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 374, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 375, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 376, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 377, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 378, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 379, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 380, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 381, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True"}
+{"id": 382, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False\n\nThe construction of Berlin Brandenburg Airport was completed in October 2020, while Robert Rauschenberg passed away in February 2008, long before the period specified for Cosmic Kiss. Thus, the end of the construction did not coincide with the start of anything related to Robert Rauschenberg within the years mentioned."}
+{"id": 383, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False. The Poso riots ended by the end of 2001, while the Klee Figures event started in 2001, but it began later in the year, not coinciding with the end of the riots."}
+{"id": 384, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 385, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 386, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 387, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 388, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 389, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 390, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 391, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False. The Second Liberian Civil War ended in 2003, while the Philip Guston Retrospective began in the same year. There was no overlapping period where both events occurred simultaneously with the Second Liberian Civil War starting and ending first."}
+{"id": 392, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 393, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 394, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True\n\nThe event 'protests against the Iraq War' occurred between year 2002 and year 2011, which encompasses the time interval of 'Fra Angelico' occurring between year 2005 and year 2006."}
+{"id": 395, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 396, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False. Tony Blair became Prime Minister in May 1997, which falls within the timeframe of the Tokyo Metropolitan Area Suspicious Death Case (which started around March 2007). Therefore, his premiership began after the start of the event mentioned."}
+{"id": 397, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 398, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 399, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 400, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 401, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 402, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 403, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False\n\nThe Treviso Comics event occurred between years 1976 and 2003, while the Carapintadas event occurred between years 1987 and 1990. Although Carapintadas is partially enclosed within Treviso Comics’ time frame, it does not fully start and end within Treviso Comics' duration."}
+{"id": 404, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 405, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True"}
+{"id": 406, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 407, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 408, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 409, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False\n\nThe 'Women Trailblazers in the Law Project' occurred between year 2005 and year 2018. The 'The Civil War and American Art' occurred between year 2012 and year 2013. There is no overlap between the two events as the 'Women Trailblazers in the Law Project' ended in year 2018 while 'The Civil War and American Art' began in year 2012."}
+{"id": 410, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 411, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True"}
+{"id": 412, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 413, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 414, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 415, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 416, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 417, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 418, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 419, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 420, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 421, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 422, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 423, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 424, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 425, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 426, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 427, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 428, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 429, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 430, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 431, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 432, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 433, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 434, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 435, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False\n\nThe events mentioned are:\n\n1. 'Portuguese Porcelain' occurred between year 1984 and year 1985.\n2. 'Hil Andringa' occurred between year 1985 and year 1986.\n3. 'Johannes Brus' occurred between year 2018 and year 2019.\n\nSince 'Hil Andringa' occurred between year 1985 and year 1986, and 'Johannes Brus' occurred between year 2018 and year 2019, there is a gap of more than 3 decades between the two events. Therefore, it cannot be confirmed that 'Johannes Brus' completely succeeded 'Hil Andringa'."}
+{"id": 436, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 437, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 438, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 439, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True"}
+{"id": 440, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 441, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 442, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 443, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "True\n\nThe event 'The physical self' occurred between year 1991 and year 1992. The event 'Yugoslav Wars' occurred between year 1991 and year 2001. The event 'Cameroon Petroleum Environment Capacity Enhancement' occurred between year 2001 and year 2007. Does 'The physical self' initiate before the start of 'Yugoslav Wars' and finish in the same calendar year? Answer True or False."}
+{"id": 444, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False\n\nThe event 'independent foreign policy' occurred between year 2019 and year 2022.\nThe event 'Dogon' occurred between year 2005 and year 2011.\n'Independent foreign policy' started later than 'Dogon' did and ended later than 'Dogon' did. They did not overlap at any point."}
+{"id": 445, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 446, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 447, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 448, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 449, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 450, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 451, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False\n\nThe French conquest of Algeria occurred between 1830 and 1847.\n\nThe Council Wars occurred between 1983 and 1986.\n\nSince the French conquest of Algeria occurred from 1830 to 1847, it did not occur within the timeframe of the Council Wars (1983-1986). Therefore, the French conquest of Algeria is not fully enclosed by the Council Wars."}
+{"id": 452, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 453, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 454, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 455, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 456, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 457, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 458, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 459, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 460, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 461, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 462, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 463, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 464, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 465, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True"}
+{"id": 466, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 467, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 468, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 469, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 470, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 471, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 472, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 473, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 474, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 475, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 476, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 477, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 478, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 479, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 480, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 481, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 482, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 483, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 484, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 485, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 486, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False."}
+{"id": 487, "prediction": "True", "ground_truth": "True", "correct": true, "raw_output": "True"}
+{"id": 488, "prediction": "True", "ground_truth": "False", "correct": false, "raw_output": "True"}
+{"id": 489, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 490, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 491, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 492, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 493, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False."}
+{"id": 494, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 495, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 496, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 497, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}
+{"id": 498, "prediction": "False", "ground_truth": "False", "correct": true, "raw_output": "False"}
+{"id": 499, "prediction": "False", "ground_truth": "True", "correct": false, "raw_output": "False"}

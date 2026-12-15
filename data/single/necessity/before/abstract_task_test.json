@@ -1,0 +1,3510 @@
+{
+    "name": "necessity-before-abstract-test",
+    "description": "This task is to evaluate LLM capabilities on reasoning with time.",
+    "keywords": [
+        "time",
+        "reasoning"
+    ],
+    "examples": [
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'C' began after the event 'B' ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' started before the event 'C' began, and both events concluded at the same time. Does the time interval of 'C' contain the time interval of 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'C' began after the event 'B' ended. Can ‘A' be considered to occur entirely during 'C', from start to finish? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' started before the event 'C' began, and both events concluded at the same time. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' took place entirely during the event 'B'. The event 'C' began after the event 'B' ended. Does the time interval of 'C' contain the time interval of 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' ended before the event 'C' began. Does the beginning of 'A' align with the end of 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began before the event 'B' had finished and ended after its conclusion. Does 'A' have the same starting time as 'C' but finish earlier? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' and the event 'C' started at the same time and finished at the same time. Does 'A' have identical start and end points as 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began and ended during the event 'B'. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B''s ending time is identical to the event 'C''s starting time. Does the start of 'A' coincide with the end of 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' and the event 'C' started at the same time and finished at the same time. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' took place entirely during the event 'B'. The event 'B' ended before the event 'C' began. Does the end of 'C' coincide with the start of 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' and the event 'C' have identical beginning and ending times. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'B' ended before the event 'C' began. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began at the same time that the event 'B' ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began before the event 'A' had finished and ended after its conclusion. The event 'C' began at the same time that the event 'B' ended. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began after the event 'B' ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began and ended during the event 'B'. Can it be confirmed that 'A' completely succeeded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' and the event 'C' have identical beginning and ending times. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' took place entirely during the event 'B'. The event 'C' began after the event 'B' ended. Does 'C' start earlier than 'A' and conclude at the same time? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' took place entirely during the event 'B'. Does the beginning of 'A' align with the end of 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' took place entirely during the event 'B'. The event 'C' began at the same time that the event 'B' ended. Are the starting and ending points of 'A' and 'C' the same? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'B' ended before the event 'C' began. Does 'A' overlap with 'C' by starting after and ending after it? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began after the event 'B' ended. Is it true that 'A' took place completely after 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began during the event 'B' and ended after it had finished. Is there a period where 'A' and 'C' overlapped, with 'A' starting and ending last? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' started, and both events ended at the same time. The event 'B' ended before the event 'C' began. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began after the event 'B' started, and both events ended at the same time. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' started at the same time as the event 'C' and finished before it ended. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' and the event 'C' started at the same time and finished at the same time. Is it true that 'C' took place completely before 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began at the same time that the event 'A' ended. The event 'C' began after the event 'B' ended. Does 'A' have identical start and end points as 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'B' ended before the event 'C' began. Did 'C' initiate at the same time as 'A' yet end later? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'C' began after the event 'B' ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' ended before the event 'C' began. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' and the event 'C' started at the same time and finished at the same time. Does the end of 'C' align with the beginning of 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' began and ended during the event 'B'. The event 'C' began after the event 'B' ended. Does the end of 'C' align with the beginning of 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'C' began after the event 'B' ended. Does the end of 'C' coincide with the start of 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' and the event 'C' have identical beginning and ending times. Does 'C' start earlier than 'A' and conclude at the same time? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' took place entirely during the event 'B'. The event 'C' began at the same time that the event 'B' ended. Does 'A' have identical start and end points as 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began and ended during the event 'B'. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' and the event 'C' have identical beginning and ending times. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began after the event 'B' ended. Does 'C' overlap with 'A' by starting before and ending during it? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' took place entirely during the event 'B'. The event 'C' began after the event 'B' ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' ended before the event 'C' began. Can ‘A' be considered to occur entirely during 'C', from start to finish? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' took place entirely during the event 'B'. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' began after the event 'B' ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B''s ending time is identical to the event 'C''s starting time. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began at the same time that the event 'A' ended. The event 'C' began after the event 'B' ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' and the event 'C' have identical beginning and ending times. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' took place entirely during the event 'B'. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' and the event 'C' have identical beginning and ending times. Does 'A' have identical start and end points as 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began and ended during the event 'B'. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' took place entirely during the event 'B'. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' started at the same time as the event 'C' and finished before it ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' and the event 'C' have identical beginning and ending times. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'B' ended before the event 'C' began. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began during the event 'B' and ended after it had finished. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' started before the event 'C' began, and both events concluded at the same time. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'B' ended before the event 'C' began. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began during the event 'B' and ended after it had finished. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' started, and both events ended at the same time. The event 'B' ended before the event 'C' began. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began at the same time that the event 'A' ended. The event 'B' ended before the event 'C' began. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' ended before the event 'C' began. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' and the event 'C' started at the same time and finished at the same time. Does the time interval of 'C' contain the time interval of 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'B' ended before the event 'C' began. Does 'C' have the same starting time as 'A' but finish later? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'C' began after the event 'B' ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'B' ended before the event 'C' began. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began after the event 'B' started, and both events ended at the same time. Is there a period where 'C' and 'A' overlapped, with 'C' starting and ending first? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' and the event 'C' have identical beginning and ending times. Can it be confirmed that 'C' completely preceded 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began after the event 'B' started, and both events ended at the same time. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began during the event 'A' and ended after it had finished. The event 'B' ended before the event 'C' began. Does 'A' have the same starting time as 'C' but finish earlier? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' and the event 'C' have identical beginning and ending times. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began at the same time that the event 'B' ended. Does the end of 'C' coincide with the start of 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began during the event 'B' and ended after it had finished. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B''s ending time is identical to the event 'C''s starting time. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began at the same time that the event 'A' ended. The event 'C' began after the event 'B' ended. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' took place entirely during the event 'B'. The event 'B' ended before the event 'C' began. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'B' ended before the event 'C' began. Does 'A' have identical start and end points as 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' and the event 'C' started at the same time and finished at the same time. Does the time interval of 'C' contain the time interval of 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' and the event 'C' started at the same time and finished at the same time. Does 'A' overlap with 'C' by starting after and ending after it? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began before the event 'A' had finished and ended after its conclusion. The event 'B' ended before the event 'C' began. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began at the same time that the event 'A' ended. The event 'C' began after the event 'B' ended. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began during the event 'B' and ended after it had finished. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' began and ended during the event 'B'. The event 'C' began after the event 'B' ended. Does 'C' have the same starting time as 'A' but finish later? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' and the event 'C' have identical beginning and ending times. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' began after the event 'B' ended. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began after the event 'B' ended. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began and ended during the event 'B'. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' started at the same time as the event 'C' and finished before it ended. Does the end of 'C' coincide with the start of 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' and the event 'C' started at the same time and finished at the same time. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began after the event 'B' started, and both events ended at the same time. Does 'A' start later than 'C' and conclude at the same time? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' started before the event 'B' began, and both events concluded at the same time. The event 'B' ended before the event 'C' began. Is it true that 'C' took place completely before 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'C' began after the event 'B' ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' began and ended during the event 'B'. The event 'B' ended before the event 'C' began. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began after the event 'B' started, and both events ended at the same time. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began before the event 'B' had finished and ended after its conclusion. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' took place entirely during the event 'B'. The event 'B' ended before the event 'C' began. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' and the event 'C' started at the same time and finished at the same time. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began after the event 'B' ended. Is 'A' fully enclosed by 'C', starting and ending within 'C'’s duration? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'C' began after the event 'B' ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began after the event 'B' ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' started, and both events ended at the same time. The event 'C' began after the event 'B' ended. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B''s ending time is identical to the event 'C''s starting time. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' started at the same time as the event 'C' and finished before it ended. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' began and ended during the event 'B'. The event 'C' began after the event 'B' ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began before the event 'A' had finished and ended after its conclusion. The event 'C' began after the event 'B' ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began before the event 'B' had finished and ended after its conclusion. Does 'C' overlap with 'A' by starting before and ending during it? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began and ended during the event 'B'. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B''s ending time is identical to the event 'C''s starting time. Is it true that 'A' took place completely after 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' and the event 'C' started at the same time and finished at the same time. Does 'A' initiate after the start of 'C' and finish at the same time? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began and ended during the event 'B'. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'C' began after the event 'B' ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began at the same time that the event 'B' ended. Is there a period where 'A' and 'C' overlapped, with 'A' starting and ending last? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began at the same time that the event 'A' ended. The event 'C' began and ended during the event 'B'. Does 'C' have the same starting time as 'A' but finish later? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B''s ending time is identical to the event 'C''s starting time. Does 'A' have the same starting time as 'C' but finish earlier? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' ended before the event 'C' began. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began during the event 'A' and ended after it had finished. The event 'C' began after the event 'B' ended. Does 'A' overlap with 'C' by starting after and ending after it? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began before the event 'A' had finished and ended after its conclusion. The event 'C' began after the event 'B' ended. Can ‘A' be considered to occur entirely during 'C', from start to finish? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'B' ended before the event 'C' began. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' and the event 'C' started at the same time and finished at the same time. Does the end of 'C' align with the beginning of 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began at the same time that the event 'B' ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' took place entirely during the event 'B'. The event 'C' began at the same time that the event 'B' ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' started at the same time as the event 'C' and finished before it ended. Does 'A' have identical start and end points as 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began during the event 'B' and ended after it had finished. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' started at the same time as the event 'B' and ended after its conclusion. Does 'C' initiate before the start of 'A' and finish at the same time? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' started before the event 'C' began, and both events concluded at the same time. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began at the same time that the event 'B' ended. Does the end of 'C' align with the beginning of 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' and the event 'C' have identical beginning and ending times. Is there a period where 'C' and 'A' overlapped, with 'C' starting and ending first? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' started before the event 'C' began, and both events concluded at the same time. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' and the event 'C' started at the same time and finished at the same time. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' began after the event 'B' ended. Does 'C' fully enclose 'A', starting before and ending after 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' began after the event 'B' ended. Are the starting and ending points of 'A' and 'C' the same? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began at the same time that the event 'A' ended. The event 'C' began after the event 'B' ended. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'C' began after the event 'B' ended. Can it be confirmed that 'C' completely preceded 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began after the event 'B' started, and both events ended at the same time. Does 'C' fully enclose 'A', starting before and ending after 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began during the event 'B' and ended after it had finished. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' started before the event 'C' began, and both events concluded at the same time. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' ended before the event 'C' began. Is there a period where 'C' and 'A' overlapped, with 'C' starting and ending first? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B''s ending time is identical to the event 'C''s starting time. Did 'C' initiate at the same time as 'A' yet end later? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B''s ending time is identical to the event 'C''s starting time. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' and the event 'C' have identical beginning and ending times. Is there a period where 'A' and 'C' overlapped, with 'A' starting and ending last? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' started before the event 'A' began, and both events concluded at the same time. The event 'C' began after the event 'B' ended. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' took place entirely during the event 'B'. The event 'C' began after the event 'B' ended. Does 'A' have the same starting time as 'C' but finish earlier? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' and the event 'C' started at the same time and finished at the same time. Is there a period where 'A' and 'C' overlapped, with 'A' starting and ending last? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began during the event 'A' and ended after it had finished. The event 'C' began after the event 'B' ended. Can ‘A' be considered to occur entirely during 'C', from start to finish? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began and ended during the event 'B'. Does 'A' have identical start and end points as 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' began and ended during the event 'B'. The event 'B' ended before the event 'C' began. Does 'A' have the same starting time as 'C' but finish earlier? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' started at the same time as the event 'C' and finished before it ended. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' began and ended during the event 'B'. The event 'C' began after the event 'B' ended. Is it true that 'C' took place completely before 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' took place entirely during the event 'B'. Did 'A' initiate at the same time as 'C' yet end sooner? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began at the same time that the event 'B' ended. Did 'C' initiate at the same time as 'A' yet end later? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' started at the same time as the event 'C' and finished before it ended. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' started at the same time as the event 'B' and ended after its conclusion. Does 'C' overlap with 'A' by starting before and ending during it? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' and the event 'C' started at the same time and finished at the same time. Does 'A' overlap with 'C' by starting after and ending after it? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'B' ended before the event 'C' began. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' ended before the event 'C' began. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' took place entirely during the event 'B'. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B''s ending time is identical to the event 'C''s starting time. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began at the same time that the event 'A' ended. The event 'C' began after the event 'B' ended. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began after the event 'B' ended. Does the start of 'A' coincide with the end of 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'C' began and ended during the event 'B'. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began and ended during the event 'B'. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began at the same time that the event 'B' ended. Did 'A' initiate at the same time as 'C' yet end sooner? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' took place entirely during the event 'B'. The event 'C' began after the event 'B' ended. Does 'C' overlap with 'A' by starting before and ending during it? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'C' began after the event 'B' ended. Does the beginning of 'A' align with the end of 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' started at the same time as the event 'C' and finished before it ended. Does the beginning of 'A' align with the end of 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' took place entirely during the event 'B'. The event 'B' ended before the event 'C' began. Is there a period where 'C' and 'A' overlapped, with 'C' starting and ending first? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' started before the event 'A' began, and both events concluded at the same time. The event 'C' began after the event 'B' ended. Can ‘A' be considered to occur entirely during 'C', from start to finish? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' and the event 'C' started at the same time and finished at the same time. Are the starting and ending points of 'A' and 'C' the same? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' and the event 'C' started at the same time and finished at the same time. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' started at the same time as the event 'B' and ended after its conclusion. Is there a period where 'A' and 'C' overlapped, with 'A' starting and ending last? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began at the same time that the event 'B' ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B''s ending time is identical to the event 'C''s starting time. Does the end of 'C' coincide with the start of 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began before the event 'B' had finished and ended after its conclusion. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' began and ended during the event 'B'. The event 'C' began after the event 'B' ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' took place entirely during the event 'B'. The event 'C' began at the same time that the event 'B' ended. Does 'A' start later than 'C' and conclude at the same time? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' started at the same time as the event 'C' and finished before it ended. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' took place entirely during the event 'B'. The event 'B' ended before the event 'C' began. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began after the event 'B' ended. Does 'C' have the same starting time as 'A' but finish later? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' took place entirely during the event 'B'. Is there a period where 'C' and 'A' overlapped, with 'C' starting and ending first? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' started at the same time as the event 'C' and finished before it ended. Does the start of 'A' coincide with the end of 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' took place entirely during the event 'B'. The event 'C' began after the event 'B' ended. Is 'A' fully enclosed by 'C', starting and ending within 'C'’s duration? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' ended before the event 'C' began. Does 'A' have the same starting time as 'C' but finish earlier? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B''s ending time is identical to the event 'C''s starting time. Does 'C' have the same starting time as 'A' but finish later? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'B' ended before the event 'C' began. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' started at the same time as the event 'C' and finished before it ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' started before the event 'C' began, and both events concluded at the same time. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began after the event 'B' ended. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began at the same time that the event 'A' ended. The event 'B' ended before the event 'C' began. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' began and ended during the event 'B'. The event 'B' ended before the event 'C' began. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' started at the same time as the event 'C' and finished before it ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began after the event 'B' ended. Did 'C' initiate at the same time as 'A' yet end later? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began at the same time that the event 'B' ended. Does 'C' fully enclose 'A', starting before and ending after 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began and ended during the event 'B'. Is it true that 'C' took place completely before 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began and ended during the event 'B'. Can it be confirmed that 'C' completely preceded 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' took place entirely during the event 'B'. The event 'C' began after the event 'B' ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B''s ending time is identical to the event 'C''s starting time. Can it be confirmed that 'C' completely preceded 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began at the same time that the event 'B' ended. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'C' began after the event 'B' ended. Does the end of 'C' coincide with the start of 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' and the event 'C' started at the same time and finished at the same time. Does the start of 'A' coincide with the end of 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began at the same time that the event 'B' ended. Does 'A' start later than 'C' and conclude at the same time? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' started at the same time as the event 'C' and finished before it ended. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B''s ending time is identical to the event 'C''s starting time. Does the start of 'A' coincide with the end of 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began before the event 'A' had finished and ended after its conclusion. The event 'B' ended before the event 'C' began. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' started at the same time as the event 'C' and finished before it ended. Does the end of 'C' coincide with the start of 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began after the event 'B' ended. Are the starting and ending points of 'A' and 'C' the same? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' took place entirely during the event 'B'. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' took place entirely during the event 'B'. The event 'C' began after the event 'B' ended. Does the beginning of 'A' align with the end of 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' began after the event 'B' ended. Does 'A' have the same starting time as 'C' but finish earlier? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began and ended during the event 'B'. Does 'C' fully enclose 'A', starting before and ending after 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' began and ended during the event 'B'. The event 'B' ended before the event 'C' began. Does 'A' have the same starting time as 'C' but finish earlier? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began before the event 'A' had finished and ended after its conclusion. The event 'B''s ending time is identical to the event 'C''s starting time. Does 'A' overlap with 'C' by starting after and ending after it? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began and ended during the event 'B'. Does the start of 'A' coincide with the end of 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B''s ending time is identical to the event 'C''s starting time. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began and ended during the event 'B'. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' started at the same time as the event 'B' and ended after its conclusion. Does 'C' have the same starting time as 'A' but finish later? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' started at the same time as the event 'C' and finished before it ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began and ended during the event 'B'. Does 'C' have the same starting time as 'A' but finish later? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' began and ended during the event 'B'. The event 'B' ended before the event 'C' began. Is it true that 'C' took place completely before 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' took place entirely during the event 'B'. The event 'B' ended before the event 'C' began. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B''s ending time is identical to the event 'C''s starting time. Does 'A' have identical start and end points as 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' ended before the event 'C' began. Can it be confirmed that 'C' completely preceded 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' took place entirely during the event 'B'. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' took place entirely during the event 'B'. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began during the event 'B' and ended after it had finished. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'B' ended before the event 'C' began. Does 'A' have the same starting time as 'C' but finish earlier? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' started before the event 'C' began, and both events concluded at the same time. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B''s ending time is identical to the event 'C''s starting time. Are the starting and ending points of 'A' and 'C' the same? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' started at the same time as the event 'B' and ended after its conclusion. Is it true that 'A' took place completely after 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' took place entirely during the event 'B'. The event 'C' began after the event 'B' ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' started before the event 'B' began, and both events concluded at the same time. The event 'B' ended before the event 'C' began. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' and the event 'C' started at the same time and finished at the same time. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' began after the event 'B' started, and both events ended at the same time. The event 'B' ended before the event 'C' began. Does 'A' have the same starting time as 'C' but finish earlier? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'C' began after the event 'B' ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'B' ended before the event 'C' began. Can it be confirmed that 'C' completely preceded 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began after the event 'B' started, and both events ended at the same time. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'B' ended before the event 'C' began. Does 'C' fully enclose 'A', starting before and ending after 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began during the event 'B' and ended after it had finished. Does the start of 'A' coincide with the end of 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began after the event 'B' ended. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' began after the event 'B' ended. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' started at the same time as the event 'C' and finished before it ended. Does the end of 'C' align with the beginning of 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'B' ended before the event 'C' began. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'B' ended before the event 'C' began. Does 'C' fully enclose 'A', starting before and ending after 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' and the event 'C' started at the same time and finished at the same time. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began and ended during the event 'B'. Does the time interval of 'C' contain the time interval of 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' started at the same time as the event 'B' and ended after its conclusion. Does 'C' initiate before the start of 'A' and finish at the same time? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began before the event 'A' had finished and ended after its conclusion. The event 'C' began after the event 'B' ended. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B''s ending time is identical to the event 'C''s starting time. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' started at the same time as the event 'B' and ended after its conclusion. Does 'C' start earlier than 'A' and conclude at the same time? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' started before the event 'B' began, and both events concluded at the same time. The event 'B' ended before the event 'C' began. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' and the event 'C' started at the same time and finished at the same time. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B''s ending time is identical to the event 'C''s starting time. Can it be confirmed that 'C' completely preceded 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began and ended during the event 'B'. Can it be confirmed that 'A' completely succeeded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' and the event 'C' have identical beginning and ending times. Is there a period where 'A' and 'C' overlapped, with 'A' starting and ending last? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' started, and both events ended at the same time. The event 'B' ended before the event 'C' began. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began before the event 'B' had finished and ended after its conclusion. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began after the event 'B' ended. Does the start of 'A' coincide with the end of 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' took place entirely during the event 'B'. The event 'C' began after the event 'B' ended. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' began and ended during the event 'B'. The event 'B' ended before the event 'C' began. Is it true that 'C' took place completely before 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' started at the same time as the event 'B' and ended after its conclusion. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began after the event 'B' ended. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began and ended during the event 'B'. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began at the same time that the event 'B' ended. Does the end of 'C' coincide with the start of 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' began after the event 'B' ended. Does 'A' have the same starting time as 'C' but finish earlier? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' ended before the event 'C' began. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' and the event 'C' started at the same time and finished at the same time. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' and the event 'C' started at the same time and finished at the same time. Does the time interval of 'C' contain the time interval of 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' started at the same time as the event 'C' and finished before it ended. Does the end of 'C' align with the beginning of 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' took place entirely during the event 'B'. Is there a period where 'C' and 'A' overlapped, with 'C' starting and ending first? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' took place entirely during the event 'B'. The event 'B' ended before the event 'C' began. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began at the same time that the event 'B' ended. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' ended before the event 'C' began. Can ‘A' be considered to occur entirely during 'C', from start to finish? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began after the event 'B' started, and both events ended at the same time. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began at the same time that the event 'A' ended. The event 'C' began before the event 'B' had finished and ended after its conclusion. Does the end of 'C' align with the beginning of 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' began and ended during the event 'B'. The event 'C' began after the event 'B' ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'B' ended before the event 'C' began. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' and the event 'C' have identical beginning and ending times. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' started at the same time as the event 'C' and finished before it ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' began and ended during the event 'B'. The event 'B''s ending time is identical to the event 'C''s starting time. Does 'C' fully enclose 'A', starting before and ending after 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began at the same time that the event 'B' ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' started at the same time as the event 'B' and ended after its conclusion. Does 'C' initiate before the start of 'A' and finish at the same time? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' ended before the event 'C' began. Does 'C' start earlier than 'A' and conclude at the same time? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' took place entirely during the event 'B'. The event 'B' ended before the event 'C' began. Does the end of 'C' align with the beginning of 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began during the event 'A' and ended after it had finished. The event 'C' began after the event 'B' ended. Is it true that 'C' took place completely before 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began before the event 'B' had finished and ended after its conclusion. Does 'C' fully enclose 'A', starting before and ending after 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began after the event 'B' started, and both events ended at the same time. Does 'C' fully enclose 'A', starting before and ending after 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'C' began after the event 'B' ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'C' took place entirely during the event 'B'. Does 'C' start earlier than 'A' and conclude at the same time? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' started before the event 'B' began, and both events concluded at the same time. The event 'B' ended before the event 'C' began. Does 'A' initiate after the start of 'C' and finish at the same time? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' and the event 'C' have identical beginning and ending times. Does the beginning of 'A' align with the end of 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' and the event 'C' started at the same time and finished at the same time. Does the end of 'C' align with the beginning of 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' started at the same time as the event 'C' and finished before it ended. Does the end of 'C' align with the beginning of 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' took place entirely during the event 'B'. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' and the event 'C' have identical beginning and ending times. Is there a period where 'C' and 'A' overlapped, with 'C' starting and ending first? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' started before the event 'C' began, and both events concluded at the same time. Does 'C' start earlier than 'A' and conclude at the same time? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' and the event 'C' started at the same time and finished at the same time. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' ended before the event 'C' began. Does the end of 'C' align with the beginning of 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' began and ended during the event 'B'. The event 'C' began after the event 'B' ended. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' started at the same time as the event 'C' and finished before it ended. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' started at the same time as the event 'C' and finished before it ended. Does the beginning of 'A' align with the end of 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' began and ended during the event 'B'. The event 'C' began after the event 'B' ended. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' began after the event 'B' ended. Does 'A' initiate after the start of 'C' and finish at the same time? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began after the event 'B' ended. Does the start of 'A' coincide with the end of 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began after the event 'B' started, and both events ended at the same time. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' started at the same time as the event 'C' and finished before it ended. Can it be confirmed that 'A' completely succeeded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' took place entirely during the event 'B'. The event 'C' began after the event 'B' ended. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' started, and both events ended at the same time. The event 'C' began after the event 'B' ended. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began during the event 'B' and ended after it had finished. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' started, and both events ended at the same time. The event 'B' ended before the event 'C' began. Is there a period where 'A' and 'C' overlapped, with 'A' starting and ending last? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' and the event 'C' started at the same time and finished at the same time. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began after the event 'B' ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' and the event 'C' have identical beginning and ending times. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' ended before the event 'C' began. Does 'C' have the same starting time as 'A' but finish later? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' took place entirely during the event 'B'. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' began and ended during the event 'B'. The event 'B' ended before the event 'C' began. Does 'A' have identical start and end points as 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' took place entirely during the event 'B'. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began before the event 'A' had finished and ended after its conclusion. The event 'C' began after the event 'B' ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began before the event 'A' had finished and ended after its conclusion. The event 'C' began at the same time that the event 'B' ended. Does the start of 'A' coincide with the end of 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began during the event 'B' and ended after it had finished. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' took place entirely during the event 'B'. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began at the same time that the event 'A' ended. The event 'C' began after the event 'B' ended. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' started at the same time as the event 'B' and ended after its conclusion. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' started at the same time as the event 'B' and ended after its conclusion. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' ended before the event 'C' began. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' ended before the event 'C' began. Does 'C' overlap with 'A' by starting before and ending during it? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' started at the same time as the event 'C' and finished before it ended. Does 'A' have the same starting time as 'C' but finish earlier? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began before the event 'B' had finished and ended after its conclusion. Does 'A' start later than 'C' and conclude at the same time? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' ended before the event 'C' began. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'B' ended before the event 'C' began. Does 'C' fully enclose 'A', starting before and ending after 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'C' took place entirely during the event 'B'. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' started before the event 'C' began, and both events concluded at the same time. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'C' began after the event 'B' ended. Can it be confirmed that 'C' completely preceded 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began during the event 'B' and ended after it had finished. Can ‘A' be considered to occur entirely during 'C', from start to finish? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B''s ending time is identical to the event 'C''s starting time. Can ‘A' be considered to occur entirely during 'C', from start to finish? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began before the event 'A' had finished and ended after its conclusion. The event 'C' began after the event 'B' ended. Are the starting and ending points of 'A' and 'C' the same? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began at the same time that the event 'B' ended. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' and the event 'C' started at the same time and finished at the same time. Does 'A' have the same starting time as 'C' but finish earlier? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began before the event 'B' had finished and ended after its conclusion. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began and ended during the event 'B'. Is there a period where 'A' and 'C' overlapped, with 'A' starting and ending last? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' ended before the event 'C' began. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' started before the event 'C' began, and both events concluded at the same time. Does the end of 'C' coincide with the start of 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' started at the same time as the event 'B' and ended after its conclusion. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began before the event 'B' had finished and ended after its conclusion. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began during the event 'A' and ended after it had finished. The event 'B' ended before the event 'C' began. Does 'C' have the same starting time as 'A' but finish later? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began after the event 'B' ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began before the event 'B' had finished and ended after its conclusion. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' ended before the event 'C' began. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began during the event 'B' and ended after it had finished. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' and the event 'C' have identical beginning and ending times. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B''s ending time is identical to the event 'C''s starting time. Can it be confirmed that 'C' completely preceded 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B''s ending time is identical to the event 'C''s starting time. Does 'A' overlap with 'C' by starting after and ending after it? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' started before the event 'B' began, and both events concluded at the same time. The event 'B' ended before the event 'C' began. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'B' ended before the event 'C' began. Does 'A' overlap with 'C' by starting after and ending after it? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began before the event 'B' had finished and ended after its conclusion. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' started before the event 'A' began, and both events concluded at the same time. The event 'B' ended before the event 'C' began. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began before the event 'B' had finished and ended after its conclusion. Does 'C' overlap with 'A' by starting before and ending during it? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' took place entirely during the event 'B'. The event 'B''s ending time is identical to the event 'C''s starting time. Does the time interval of 'C' contain the time interval of 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' began and ended during the event 'B'. The event 'B''s ending time is identical to the event 'C''s starting time. Does 'C' have the same starting time as 'A' but finish later? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B''s ending time is identical to the event 'C''s starting time. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' and the event 'C' have identical beginning and ending times. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' started before the event 'A' began, and both events concluded at the same time. The event 'B' ended before the event 'C' began. Can it be confirmed that 'A' completely succeeded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' began and ended during the event 'B'. The event 'B' ended before the event 'C' began. Can ‘A' be considered to occur entirely during 'C', from start to finish? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' and the event 'C' have identical beginning and ending times. Does 'C' overlap with 'A' by starting before and ending during it? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' took place entirely during the event 'B'. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' took place entirely during the event 'B'. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began after the event 'B' started, and both events ended at the same time. Is there a period where 'C' and 'A' overlapped, with 'C' starting and ending first? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' and the event 'C' have identical beginning and ending times. Does the beginning of 'A' align with the end of 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' and the event 'C' started at the same time and finished at the same time. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'B' ended before the event 'C' began. Does 'C' initiate before the start of 'A' and finish at the same time? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' and the event 'C' have identical beginning and ending times. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' began and ended during the event 'B'. The event 'C' began after the event 'B' ended. Did 'C' initiate at the same time as 'A' yet end later? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began before the event 'B' had finished and ended after its conclusion. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' began after the event 'B' ended. Is there a period where 'C' and 'A' overlapped, with 'C' starting and ending first? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began during the event 'B' and ended after it had finished. Does the end of 'C' coincide with the start of 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' started at the same time as the event 'C' and finished before it ended. Is it true that 'A' took place completely after 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' and the event 'C' started at the same time and finished at the same time. Is 'A' fully enclosed by 'C', starting and ending within 'C'’s duration? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' started at the same time as the event 'B' and ended after its conclusion. Does 'C' fully enclose 'A', starting before and ending after 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' and the event 'C' started at the same time and finished at the same time. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' started at the same time as the event 'C' and finished before it ended. Is 'A' fully enclosed by 'C', starting and ending within 'C'’s duration? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began after the event 'B' ended. Does 'A' initiate after the start of 'C' and finish at the same time? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' started at the same time as the event 'C' and finished before it ended. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' started before the event 'C' began, and both events concluded at the same time. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' began and ended during the event 'B'. The event 'C' began after the event 'B' ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' and the event 'C' have identical beginning and ending times. Does 'A' have the same starting time as 'C' but finish earlier? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' took place entirely during the event 'B'. The event 'C' began after the event 'B' ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' began after the event 'B' ended. Does 'A' start later than 'C' and conclude at the same time? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B''s ending time is identical to the event 'C''s starting time. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' began and ended during the event 'B'. The event 'C' began after the event 'B' ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began and ended during the event 'B'. Does 'A' initiate after the start of 'C' and finish at the same time? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'C' began after the event 'B' ended. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' started at the same time as the event 'B' and ended after its conclusion. Does the end of 'C' coincide with the start of 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' and the event 'C' have identical beginning and ending times. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' and the event 'C' started at the same time and finished at the same time. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' started, and both events ended at the same time. The event 'C' began after the event 'B' ended. Does the end of 'C' coincide with the start of 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' began after the event 'B' ended. Does 'A' start later than 'C' and conclude at the same time? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'C' began after the event 'B' ended. Is there a period where 'A' and 'C' overlapped, with 'A' starting and ending last? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' and the event 'C' started at the same time and finished at the same time. Does the time interval of 'C' contain the time interval of 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' started at the same time as the event 'B' and ended after its conclusion. Is there a period where 'A' and 'C' overlapped, with 'A' starting and ending last? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began after the event 'B' ended. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' and the event 'C' have identical beginning and ending times. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began during the event 'A' and ended after it had finished. The event 'B''s ending time is identical to the event 'C''s starting time. Is there a period where 'A' and 'C' overlapped, with 'A' starting and ending last? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' began and ended during the event 'B'. The event 'C' began after the event 'B' ended. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B''s ending time is identical to the event 'C''s starting time. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'B' ended before the event 'C' began. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began after the event 'B' ended. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began at the same time that the event 'B' ended. Does 'C' fully enclose 'A', starting before and ending after 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' started at the same time as the event 'C' and finished before it ended. Did 'C' initiate at the same time as 'A' yet end later? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' began and ended during the event 'B'. The event 'C' began after the event 'B' ended. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began and ended during the event 'B'. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'C' began after the event 'B' ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began and ended during the event 'B'. Does 'C' overlap with 'A' by starting before and ending during it? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began during the event 'A' and ended after it had finished. The event 'B''s ending time is identical to the event 'C''s starting time. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' began and ended during the event 'B'. The event 'B' ended before the event 'C' began. Is there a period where 'A' and 'C' overlapped, with 'A' starting and ending last? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' and the event 'C' started at the same time and finished at the same time. Does 'A' start later than 'C' and conclude at the same time? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' and the event 'C' started at the same time and finished at the same time. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'C' began after the event 'B' ended. Does 'A' have identical start and end points as 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'B' ended before the event 'C' began. Can it be confirmed that 'C' completely preceded 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' and the event 'C' have identical beginning and ending times. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' started at the same time as the event 'C' and finished before it ended. Does the end of 'C' align with the beginning of 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' took place entirely during the event 'B'. The event 'B' ended before the event 'C' began. Does the end of 'C' coincide with the start of 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' took place entirely during the event 'B'. Can it be confirmed that 'C' completely preceded 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' began and ended during the event 'B'. The event 'C' began after the event 'B' ended. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' ended before the event 'C' began. Did 'A' initiate at the same time as 'C' yet end sooner? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' started before the event 'C' began, and both events concluded at the same time. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began during the event 'A' and ended after it had finished. The event 'B' ended before the event 'C' began. Does 'A' have the same starting time as 'C' but finish earlier? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' began after the event 'B' ended. Is it true that 'A' took place completely after 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began at the same time that the event 'B' ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B''s ending time is identical to the event 'C''s starting time. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' started before the event 'A' began, and both events concluded at the same time. The event 'B' ended before the event 'C' began. Does 'C' overlap with 'A' by starting before and ending during it? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'C' began after the event 'B' ended. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began and ended during the event 'B'. Does the end of 'C' coincide with the start of 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' started at the same time as the event 'B' and ended after its conclusion. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' and the event 'C' have identical beginning and ending times. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began during the event 'B' and ended after it had finished. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' took place entirely during the event 'B'. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'C' began after the event 'B' ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began during the event 'A' and ended after it had finished. The event 'C' began at the same time that the event 'B' ended. Does 'C' start earlier than 'A' and conclude at the same time? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'B' ended before the event 'C' began. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' ended before the event 'C' began. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' started at the same time as the event 'B' and ended after its conclusion. Does the time interval of 'C' contain the time interval of 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began and ended during the event 'B'. Does the start of 'A' coincide with the end of 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began at the same time that the event 'B' ended. Is there a period where 'A' and 'C' overlapped, with 'A' starting and ending last? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' started before the event 'C' began, and both events concluded at the same time. Does the time interval of 'C' contain the time interval of 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began during the event 'A' and ended after it had finished. The event 'C' began after the event 'B' ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' and the event 'C' have identical beginning and ending times. Does 'C' initiate before the start of 'A' and finish at the same time? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'B' ended before the event 'C' began. Does 'C' initiate before the start of 'A' and finish at the same time? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' started at the same time as the event 'C' and finished before it ended. Does 'C' have the same starting time as 'A' but finish later? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' started, and both events ended at the same time. The event 'C' began after the event 'B' ended. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began at the same time that the event 'B' ended. Is there a period where 'C' and 'A' overlapped, with 'C' starting and ending first? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' and the event 'C' started at the same time and finished at the same time. Does 'A' have the same starting time as 'C' but finish earlier? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' and the event 'C' started at the same time and finished at the same time. Is there a period where 'C' and 'A' overlapped, with 'C' starting and ending first? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began before the event 'A' had finished and ended after its conclusion. The event 'C' began after the event 'B' ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' and the event 'C' have identical beginning and ending times. Does 'C' have the same starting time as 'A' but finish later? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' began and ended during the event 'B'. The event 'B''s ending time is identical to the event 'C''s starting time. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' started at the same time as the event 'C' and finished before it ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' and the event 'C' have identical beginning and ending times. Does the beginning of 'A' align with the end of 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began at the same time that the event 'A' ended. The event 'B' ended before the event 'C' began. Is there a period where 'C' and 'A' overlapped, with 'C' starting and ending first? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' and the event 'C' started at the same time and finished at the same time. Can it be confirmed that 'A' completely succeeded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' began and ended during the event 'B'. The event 'B''s ending time is identical to the event 'C''s starting time. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'B' ended before the event 'C' began. Does 'A' have the same starting time as 'C' but finish earlier? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began at the same time that the event 'A' ended. The event 'B' ended before the event 'C' began. Is it true that 'A' took place completely after 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' and the event 'C' have identical beginning and ending times. Does 'A' initiate after the start of 'C' and finish at the same time? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began at the same time that the event 'B' ended. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' and the event 'C' started at the same time and finished at the same time. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began after the event 'B' ended. Does 'C' initiate before the start of 'A' and finish at the same time? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' started at the same time as the event 'B' and ended after its conclusion. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' began and ended during the event 'B'. The event 'C' began after the event 'B' ended. Are the starting and ending points of 'A' and 'C' the same? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' and the event 'C' have identical beginning and ending times. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' took place entirely during the event 'B'. The event 'C' began after the event 'B' ended. Does the beginning of 'A' align with the end of 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'B' ended before the event 'C' began. Did 'A' initiate at the same time as 'C' yet end sooner? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began and ended during the event 'B'. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' ended before the event 'C' began. Does 'A' overlap with 'C' by starting after and ending after it? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began and ended during the event 'B'. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' and the event 'C' started at the same time and finished at the same time. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began and ended during the event 'B'. Is it true that 'C' took place completely before 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A''s ending time is identical to the event 'B''s starting time. The event 'C' began and ended during the event 'B'. Does 'A' have the same starting time as 'C' but finish earlier? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began after the event 'B' ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' and the event 'C' have identical beginning and ending times. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'B' ended before the event 'C' began. Does 'A' overlap with 'C' by starting after and ending after it? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began at the same time that the event 'B' ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' began and ended during the event 'B'. The event 'C' began after the event 'B' ended. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'B' and the event 'C' started at the same time and finished at the same time. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' began before the event 'B' had finished and ended after its conclusion. Can it be confirmed that 'C' completely preceded 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' started at the same time as the event 'B' and ended after its conclusion. Does the time interval of 'C' contain the time interval of 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' began after the event 'B' ended. Does 'C' have the same starting time as 'A' but finish later? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'B' started before the event 'C' began, and both events concluded at the same time. Does 'A' have the same starting time as 'C' but finish earlier? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began after the event 'B' ended. Does 'C' fully enclose 'A', starting before and ending after 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began and ended during the event 'B'. Is it true that 'C' took place completely before 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began and ended during the event 'B'. Does the start of 'A' coincide with the end of 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began during the event 'A' and ended after it had finished. The event 'C' began after the event 'B' ended. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began at the same time that the event 'A' ended. The event 'B' ended before the event 'C' began. Does the end of 'C' coincide with the start of 'A'? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began after the event 'B' ended. Is there a period where 'C' and 'A' overlapped, with 'C' starting and ending first? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' began after the event 'B' ended. Does 'C' start earlier than 'A' and conclude at the same time? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' started at the same time as the event 'B' and ended after its conclusion. Does 'A' initiate after the start of 'C' and finish at the same time? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began after the event 'B' started, and both events ended at the same time. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' have identical beginning and ending times. The event 'B' ended before the event 'C' began. Did 'A' initiate at the same time as 'C' yet end sooner? Answer True or False.",
+            "target_scores": {
+                "True": 0,
+                "False": 1
+            }
+        },
+        {
+            "input": "The event 'B' began at the same time that the event 'A' ended. The event 'B' ended before the event 'C' began. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began and ended during the event 'B'. Can it be confirmed that 'A' completely preceded 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'B' began after the event 'A' ended. The event 'C' began and ended during the event 'B'. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' and the event 'B' started at the same time and finished at the same time. The event 'C' began after the event 'B' ended. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        },
+        {
+            "input": "The event 'A' ended before the event 'B' began. The event 'C' started at the same time as the event 'B' and ended after its conclusion. Is it true that 'A' took place completely before 'C'? Answer True or False.",
+            "target_scores": {
+                "True": 1,
+                "False": 0
+            }
+        }
+    ]
+}
