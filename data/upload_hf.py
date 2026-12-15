@@ -4,4 +4,4 @@ from huggingface_hub import login, upload_folder
 login()
 
 # Push your dataset files
-upload_folder(folder_path="data/single", repo_id="sparksk/chronosense-semantic", repo_type="dataset")
+upload_folder(folder_path="data/multi", repo_id="sparksk/chronosense-semantic", repo_type="dataset")
