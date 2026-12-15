@@ -1,3 +1,23 @@
+# ChronoSense-Semantic
+
+## Overview
+ChronoSense-Semantic is an extension of the ChronoSense (https://github.com/duyguislakoglu/chronosense) temporal reasoning benchmark. ChronoSense-Semantic introduces two new task categories, Necessity and Possibility, that measure temporal-modal reasoning ability in large language models. It also provides utilities for generating and reasoning over knowledge graphs based on the OWL-Time ontology (https://www.w3.org/TR/owl-time/), as well as natural language reasoning tasks from your own data (instructions below).
+
+Benchmark data can be found within the data directory, and is split into two modules: single-relational and multi-relational. Single-relational task sets are demarcated according to the Allen Relation they measure, while multi-relational task sets combine different relations together to form their set of prompts. Datasets are also hosted at https://huggingface.co/datasets/sparksk/chronosense-semantic. 
+
+This GitHub also provides model outputs from the authors' experiments on the dataset, which can be found in the evaluation directory.
+
+## Citation
+@misc{chronosense_semantic,
+  title={ChronoSense-Semantic: A Lightweight Temporal Reasoning Benchmark for LLM Evaluation},
+  author={Sparks, Katharine and McGillivray, Barbara and Meroño Peñuela, Albert},
+  year={2026},
+  howpublished={\url{https://github.com/sparks-k/chronosense-semantic}}
+}
+
+## License
+This benchmark is licensed under the [Creative Commons Attribution 4.0 International License (CC BY 4.0)](LICENSE).
+
 ## 1. Installing Owlready2 and rdflib
 
 This guide assumes Python>=3.13 is installed. To utilize knowledge graph reasoning, Java>=23 is required. You can run the following command to install Owlready2 (https://owlready2.readthedocs.io/en/v0.49/) and rdflib (https://rdflib.readthedocs.io/en/stable/):
@@ -56,3 +76,6 @@ By default, this build uses the event_names_test.json and test_kg.xml files as t
 ```bash
 python years_after_before.py --kg yourfile_kg.xml --event_names yourfile_names.json
 ```
+## 5. Evaluating models on ChronoSense-Semantic
+
+Boilerplate evaluation code is provided, and by default points to the single-relational module for testing. Because this evaluation code was used for local experiments undertaken by the authors, it is optimized for running local inference in smaller batch sizes on Apple Silicon. It is therefore recommended that end users modify these files to fit their own OS, hardware, and tested models.
