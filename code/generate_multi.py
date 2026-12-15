@@ -1,16 +1,10 @@
-# Script to generate multi-relational tests
 import random
 import argparse
 import json
 from pathlib import Path
 from itertools import chain
 
-#def load_data(type:str)->list[dict]:
-
 def get_samples(type:str, setting:str, per_task:int, split:str, remainder:int)->list[dict]:
-# Per task = half/13 rounded; total number of samples needed for each relation type, same number for both positive and negative
-# Per task is for each split; so if 19 are needed, that means 19 for positive and negative per relation
-# Remainder = half - (per task * 13); deficit of samples when every relation type has been equally represented
     base_dir = Path(__file__).resolve().parent.parent
     if setting == "abstract":
         setting = "abstract_"
@@ -117,17 +111,14 @@ def get_samples(type:str, setting:str, per_task:int, split:str, remainder:int)->
 
 def generate_tasks(type: str, setting:str, size:int, split:str)->dict:
     # Split the dataset evenly per relation for positive and negative splits
-    # e.g. 500/2 = 250
     half = size/2
     # Calculate the number of positive samples and negative samples needed per task for all 13 relations, rounded to an integer
-    # e.g. 250/13 = 19 (rounded down by .23)
     per_task = int(round(half/13))
     # This will return an uneven number, so we need to fill the remaining spots for positive and negative sets
-    # e.g. 250 - (19*23) = 247 -> remainder 3
     remainder = half - (per_task*13)
 
     # Send number of pos/neg tasks per relation needed to sampling function with relevant parameters
-    # Returns the entire mix of samples with remainder merged in as a dictionary "examples"; just need to fill out here
+    # Returns the entire mix of samples with remainder merged in as a "examples" dict
     examples = get_samples(type, setting, per_task, split, remainder)
 
     sample_data = {
