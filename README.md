@@ -15,9 +15,6 @@ This GitHub also provides model outputs from the authors' experiments on the dat
   howpublished={\url{https://github.com/sparks-k/chronosense-semantic}}
 }
 
-## License
-This benchmark is licensed under the [Creative Commons Attribution 4.0 International License (CC BY 4.0)](LICENSE).
-
 ## 1. Installing Owlready2 and rdflib
 
 This guide assumes Python>=3.13 is installed. To utilize knowledge graph reasoning, Java>=23 is required. You can run the following command to install Owlready2 (https://owlready2.readthedocs.io/en/v0.49/) and rdflib (https://rdflib.readthedocs.io/en/stable/):
