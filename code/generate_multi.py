@@ -173,8 +173,8 @@ def validate_input(type, size, setting, split)->bool:
     return True
 
 def main():
-    sample_data = generate_tasks("necessity", "standard", 4000, "train")
-    with open("necessity_abstract_train.json", "w", encoding="utf-8") as f:
+    sample_data = generate_tasks("necessity", "standard", 500, "test") # Change for your target task set configuration
+    with open("necessity_standard_train.json", "w", encoding="utf-8") as f:
         json.dump(sample_data, f, indent=4, ensure_ascii=False)
 
 main()
